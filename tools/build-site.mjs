@@ -1024,6 +1024,7 @@ ${tables}
 <b>For schools</b>
 <a href="/kids/kit/">The Safe Discipline Program kit</a>
 <a href="/kids/kit/when-a-parent-asks-for-the-paddle.pdf">When a parent asks for the paddle</a>
+<a href="/kids/kit/informed-consent-sample.pdf">A sample informed consent form</a>
 <a href="/kids/kit/after-a-paddling/">After a paddling: what a family can do</a>
 <a href="/kids/kit/a-christians-guide/">A Christian's Guide to Corporal Punishment</a>
 <a href="/kids/board/">The film for school boards</a>
