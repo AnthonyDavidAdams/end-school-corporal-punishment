@@ -1,0 +1,185 @@
+Policy text as sent by email from lindberghmo@k12-lets-talk.com on Mon, 23 Nov 2026 15:17:28 -0500:
+
+, which overrides the height the
+ signature declared. In clients that strip inline !important (Gmail,
+ Outlook.com) the declared "height:60px !important" then loses the cascade,
+ height resolves to auto, nothing bounds the width, and a 1800x600 logo draws
+ at full size.
+
+ These rules re-impose the declared size as a MAXIMUM rather than a fixed
+ size, so the browser's own image sizing takes the aspect ratio from the file
+ itself. Nothing is ever stretched, squashed, or scaled up, and no value is
+ invented - attr() reads back the height the image itself declared.
+
+ 180px is the width a 60px-tall 3:1 logo needs; it is capped to the signature
+ only, so pasted screenshots and images in the customer's original message
+ still render at the full 538px content column (602 outer / 600 inner, less
+ 2px borders and 60px padding).
+
+ attr() for max-height is Chromium-only. Where it is unsupported the rule is
+ dropped and the 180px width cap still contains the image with its ratio
+ intact - and those engines (Apple Mail, Thunderbird) keep inline !important,
+ so the declared height applies there anyway.
+-->
+
+ 
+ 
+ 
+ ##- Please type your reply above this line -## 
+
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+  
+
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ LS
+ 
+ 
+ 
+ Lindbergh Schools
+
+ Nov 23, 2:17pm
+
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ Dear Mr. Adams,
+  
+ This email is in response to your request for records, pursuant to the Missouri Sunshine Law, Chapter 610, Revised Statutes of Missouri. You requested copies of:
+  
+ 1. Lindbergh Schools' current board policy on corporal punishment (and the student discipline policy it sits in), as adopted; and
+ 2. the current student handbook or code of conduct.
+  
+ The following links include the records responsive to your request:
+  
+ Policy JGA-2: CORPORAL PUNISHMENT 
+ 
+ Lindbergh Schools District Handbook 
+  
+ Thank you, and have a great rest of your week.
+  
+ Sincerely,
+ Beth Johnston
+ Beth Johnston 
+ Chief Communications Officer 
+ 314-729-2400, ext. 8802 
+ Lindbergh Schools 
+ 
+ 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ ORIGINAL MESSAGE 
+
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ AA
+ 
+ 
+ 
+ Anthony Adams (anthony@175g.com) 
+
+ Nov 23, 2:13pm
+
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ Dialogue-Id:CY6Z1N9R8LT:Dialogue-Id
+
+ 
+ 
+
+ 
+ 
+ Communication-Id:CYXR7B8F6LT:Communication-Id
+
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ 
+ POWERED BY
+https://simbli.eboardsolutions.com/Policy/ViewPolicy.aspx?S=432&revid=ycAnK95gXcvnyPEEzvlOvA==&ptid=amIgTZiB9plushNjl6WXhfiOQ==&secid=p6v70fD4K8ukRv6vtplusTtSg==&PG=6&IRP=0&isPndg=false
+https://www.lindberghschools.ws/students-families/district-handbook

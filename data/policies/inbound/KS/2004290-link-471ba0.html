@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang='en' >
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="copyright" content="2015-2026. Sparq Data Solutions Inc. - All Rights Reserved.">
+    <title>Burlington USD 244 Public View - BoardBook Premier</title>
+<link href="/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.0.4/popper.js" type="text/javascript"></script>
+<style>
+    #DisplayHeader h1 {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        margin-bottom: 0;
+        font-size: 18px;
+    }
+
+    #DisplayHeader {
+        color: white;
+        text-shadow: 2px 2px rgba(51,51, 51, 0.5);
+        text-align: center;
+        font-weight: bold;
+    }
+
+    #DisplayHeader {
+        background-color: rgb(13,107,181);
+        background-image: linear-gradient(to top, rgb(27,81,143) 29%, rgb(13,107,181) 79%, rgb(25,120,208) 95%);
+        background-image: -o-linear-gradient(bottom, rgb(27,81,143) 29%, rgb(13,107,181) 79%, rgb(25,120,208) 95%);
+        background-image: -moz-linear-gradient(bottom, rgb(27,81,143) 29%, rgb(13,107,181) 79%, rgb(25,120,208) 95%);
+        background-image: -webkit-linear-gradient(bottom, rgb(27,81,143) 29%, rgb(13,107,181) 79%, rgb(25,120,208) 95%);
+        background-image: -ms-linear-gradient(bottom, rgb(27,81,143) 29%, rgb(13,107,181) 79%, rgb(25,120,208) 95%);
+    }
+</style>
+<script>
+    if (typeof window.useBackupCssUrl !== "function") {
+        window.useBackupCssUrl = function (backupUrl, anotherBackupUrl) {
+            var found = document.querySelectorAll('link[href="' + backupUrl + '"]');
+            if (found && found.length > 0) {
+                console.error('won\'t add duplicate backup css link for ' + backupUrl);
+                return;
+            }
+
+            try {
+                var linkElement = document.createElement('link');
+                linkElement.setAttribute('rel', 'stylesheet');
+                linkElement.setAttribute('type', 'text/css');
+                linkElement.setAttribute('href', backupUrl);
+
+                if (anotherBackupUrl)
+                    linkElement.setAttribute('onerror', "window.useBackupCssUrl('" + anotherBackupUrl + "')");
+
+                document.head.appendChild(linkElement)
+                console.error('added backup css link element to ' + backupUrl);
+            } catch (e) {
+                if (anotherBackupUrl)
+                    anotherBackupUrl = " onerror='window.useBackupCssUrl('" + anotherBackupUrl + "')'";
+                else
+                    anotherBackupUrl = "";
+
+                document.querySelector('head').innerHTML += '<link rel="stylesheet" href="' + backupUrl + '"' + anotherBackupUrl + ' type="text/css"/>';
+                console.error('added backup css link HTML to ' + backupUrl);
+            }
+        };
+    }
+</script>
+
+<script>
+    /*! loadCSS. [c]2017 Filament Group, Inc. MIT License */
+    /* This file is meant as a standalone workflow for
+    - testing support for link[rel=preload]
+    - enabling async CSS loading in browsers that do not support rel=preload
+    - applying rel preload css once loaded, whether supported or not.
+    */
+    (function (w) {
+        "use strict";
+        // rel=preload support test
+        if (!w.loadCSS) {
+            w.loadCSS = function () { };
+        }
+        // define on the loadCSS obj
+        var rp = loadCSS.relpreload = {};
+        // rel=preload feature support test
+        // runs once and returns a function for compat purposes
+        rp.support = (function () {
+            var ret;
+            try {
+                ret = w.document.createElement("link").relList.supports("preload");
+            } catch (e) {
+                ret = false;
+            }
+            return function () {
+                return ret;
+            };
+        })();
+
+        // if preload isn't supported, get an asynchronous load by using a non-matching media attribute
+        // then change that media back to its intended value on load
+        rp.bindMediaToggle = function (link) {
+            // remember existing media attr for ultimate state, or default to 'all'
+            var finalMedia = link.media || "all";
+
+            function enableStylesheet() {
+                link.media = finalMedia;
+            }
+
+            // bind load handlers to enable media
+            if (link.addEventListener) {
+                link.addEventListener("load", enableStylesheet);
+            } else if (link.attachEvent) {
+                link.attachEvent("onload", enableStylesheet);
+            }
+
+            // Set rel and non-applicable media type to start an async request
+            // note: timeout allows this to happen async to let rendering continue in IE
+            setTimeout(function () {
+                link.rel = "stylesheet";
+                link.media = "only x";
+            });
+            // also enable media after 3 seconds,
+            // which will catch very old browsers (android 2.x, old firefox) that don't support onload on link
+            setTimeout(enableStylesheet, 3000);
+        };
+
+        // loop through link elements in DOM
+        rp.poly = function () {
+            // double check this to prevent external calls from running
+            if (rp.support()) {
+                return;
+            }
+            var links = w.document.getElementsByTagName("link");
+            for (var i = 0; i < links.length; i++) {
+                var link = links[i];
+                // qualify links to those with rel=preload and as=style attrs
+                if (link.rel === "preload" && link.getAttribute("as") === "style" && !link.getAttribute("data-loadcss")) {
+                    // prevent rerunning on link
+                    link.setAttribute("data-loadcss", true);
+                    // bind listeners to toggle media back
+                    rp.bindMediaToggle(link);
+                }
+            }
+        };
+
+        // if unsupported, run the polyfill
+        if (!rp.support()) {
+            // run once at least
+            rp.poly();
+
+            // rerun poly on an interval until onload
+            var run = w.setInterval(rp.poly, 500);
+            if (w.addEventListener) {
+                w.addEventListener("load", function () {
+                    rp.poly();
+                    w.clearInterval(run);
+                });
+            } else if (w.attachEvent) {
+                w.attachEvent("onload", function () {
+                    rp.poly();
+                    w.clearInterval(run);
+                });
+            }
+        }
+
+
+        // commonjs
+        if (typeof exports !== "undefined") {
+            exports.loadCSS = loadCSS;
+        }
+        else {
+            w.loadCSS = loadCSS;
+        }
+    }(typeof global !== "undefined" ? global : this));
+</script>
+
+<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+      onerror="window.useBackupCssUrl('https://cdn1.sparqdata.com/SharedContent/styles/font-awesome.4.7.0.min.css','https://backuplogon.sparqdata.com/SharedContent/styles/font-awesome.4.7.0.min.css')"
+      rel="stylesheet" type="text/css" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css"
+      onerror="window.useBackupCssUrl('https://cdn1.sparqdata.com/SharedContent/styles/bootstrap.4.6.0.min.css','https://backuplogon.sparqdata.com/SharedContent/styles/bootstrap.4.6.0.min.css')"
+      rel="stylesheet" type="text/css" />
+
+<link href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.13.2/themes/smoothness/jquery-ui.css"
+      onerror="window.useBackupCssUrl('https://cdn1.sparqdata.com/SharedContent/styles/jquery-ui.1.13.2.css','https://backuplogon.sparqdata.com/SharedContent/styles/jquery-ui.1.13.2.css')"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"
+      rel="preload" type="text/css" />
+
+<link href="https://cdn1.sparqdata.com/SharedContent/styles/KendoUI.2021.3.914/kendo.default-main.min.css"
+      onerror="window.useBackupCssUrl('https://backuplogon.sparqdata.com/SharedContent/styles/KendoUI.2021.3.914/kendo.default-main.min.css"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"
+      rel="preload" type="text/css" />
+
+<link href="https://cdn1.sparqdata.com/SharedContent/styles/jquery.timepicker.css"
+      onerror="window.useBackupCssUrl('https://backuplogon.sparqdata.com/SharedContent/styles/jquery.timepicker.css')"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"
+      rel="preload" type="text/css" />
+
+<link href="https://cdn1.sparqdata.com/SharedContent/styles/bootstrap-social.css"
+      onerror="window.useBackupCssUrl('https://backuplogon.sparqdata.com/SharedContent/styles/bootstrap-social.css')"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"
+      media="all" rel="preload" type="text/css" />
+
+<link href="https://cdn1.sparqdata.com/SharedContent/styles/Sidebar.2.css"
+      onerror="window.useBackupCssUrl('https://backuplogon.sparqdata.com/SharedContent/styles/Sidebar.2.css')"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"
+      rel="preload" type="text/css" />
+
+<link href="https://cdn1.sparqdata.com/SharedContent/styles/All.27.css"
+      onerror="window.useBackupCssUrl('https://backuplogon.sparqdata.com/SharedContent/styles/All.27.css')"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"
+      media="all" rel="preload" type="text/css" />
+<link href="https://cdn1.sparqdata.com/SharedContent/styles/Screen.1.1.css"
+      onerror="window.useBackupCssUrl('https://backuplogon.sparqdata.com/SharedContent/styles/Screen.1.1.css')"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"
+      media="screen" rel="preload" type="text/css" />
+<link href="https://cdn1.sparqdata.com/SharedContent/styles/Print.1.1.css"
+      onerror="window.useBackupCssUrl('https://backuplogon.sparqdata.com/SharedContent/styles/Print.1.1.css')"
+      media="print" rel="stylesheet" type="text/css" />
+
+<style>
+.fa {
+  display: inline-block;
+  font: normal normal normal 14px/1 FontAwesome;
+  font-size: inherit;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.fa-2x {
+    font-size: 2em;
+}
+.fa-3x {
+    font-size: 3em;
+}
+.fa-5x {
+    font-size: 5em;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  background-color: transparent;
+}
+
+img {
+  border: 0;
+}
+
+* {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+:after,
+:before {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+    font-family: sans-serif;
+    line-height: 1.15;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #212529;
+    text-align: left;
+    background-color: #fff;
+}
+
+.btn {
+    color: #fff;
+}
+a, .btn-link {
+  color: #0d6efd;
+  text-decoration: none;
+}
+a:focus, .btn-link:focus {
+  text-decoration: underline;
+}
+.btn-primary,.bg-primary {
+    background-color: #0d6efd;
+}
+.btn-success,.bg-success {
+    background-color: #198754;
+}
+.btn-secondary,.bg-secondary {
+    background-color: #6c757d;
+}
+.btn-danger,.bg-danger {
+    background-color: #dc3545;
+}
+.btn-warning, .bg-warning {
+    background-color: #ffc107;
+    color: #000;
+}
+.btn-info, .bg-info {
+    background-color: #0dcaf0;
+    color: #000;
+}
+.btn-light, .bg-light {
+    color: #000;
+    background-color: #f8f9fa;
+}
+.btn-dark, .bg-dark {
+    color: #fff;
+    background-color: #212529;
+}
+
+img {
+  vertical-align: middle;
+}
+
+.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.h1, h1 {
+    font-size: 2.5rem;
+}
+.h2, h2 {
+    font-size: 2rem;
+}
+.h3, h3 {
+    font-size: 1.75rem;
+}
+.h4, h4 {
+    font-size: 1.5rem;
+}
+.h5, h5 {
+    font-size: 1.25rem;
+}
+.h6, h6 {
+    font-size: 1rem;
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+ul {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+ul ul,
+.sparqMenu {
+  margin-bottom: 0;
+}
+
+.list-unstyled {
+  padding-left: 0;
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@media (min-width:576px) {
+  .container {
+    max-width: 540px;
+  }
+}
+
+@media (min-width:768px) {
+  .container {
+    max-width: 720px;
+  }
+}
+
+@media (min-width:992px) {
+  .container {
+    max-width: 960px;
+  }
+}
+
+@media (min-width:1200px) {
+  .container {
+    max-width: 1140px;
+  }
+}
+
+.float-right {
+  float: right!important;
+}
+
+@-ms-viewport {
+  width: device-width;
+}
+
+.ui-state-highlight {
+  border: 1px solid #fcefa1;
+  background: #fbf9ee;
+  color: #363636;
+}
+
+.ui-state-error {
+  border: 1px solid #cd0a0a;
+  background: #fef1ec;
+  color: #cd0a0a;
+}
+
+.displaymessages .messagelist {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 800px;
+  min-width: 400px;
+  -webkit-box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15), 0 0 1em rgba(0, 0, 0, 0.3);
+  -moz-box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15), 0 0 1em rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15), 0 0 1em rgba(0, 0, 0, 0.3);
+}
+
+#sparqUserMenuBar .sparqMenu {
+    min-height: 50px;
+}
+
+#sparqUserMenuBar {
+  font-size: 13px;
+  text-align: right;
+}
+    #sparqUserMenuBar form:not(.displayNone) {
+        display: flex;
+        max-width: calc(100vw - var(--scrollbar-width, 0px));
+        flex-wrap: wrap;
+    }
+    
+    @media (max-width:800px) {
+        #sparqUserMenuBar {
+            display: flex;
+        }
+
+        #sparqUserMenuBar .sparqMenu {
+            min-height: initial;
+        }
+    }
+
+#sparqUserMenuBar .usersImage {
+  height: 50px;
+  margin-top: 0;
+}
+
+#sparqUserMenuBar .sparqMenu li {
+  font-size: 20px;
+}
+
+#sparqUserMenuBar .sparqMenu li .usersName
+{
+    margin-right: 4px;
+}
+
+#sparqUserMenuBar .sparqMenu li.sparq-menu-item:not(.disable) {
+  min-width: 50px;
+}
+
+#sparqUserMenuBar .sparqMenu {
+  text-align: center;
+}
+
+#sparqUserMenuBar .sparqMenu {
+  background-color: transparent;
+}
+
+.sparq-menu-item.sparq-menu-item-nopadding {
+  padding: 0 !important;
+}
+
+.sparqMenuBar,
+.sparqMenuBar .sparqMenu {
+  background-color: rgb(51, 51, 51);
+  color: white;
+}
+
+.sparqMenuBar .mainLogoLink {
+  float: left;
+}
+
+.sparqMenuBar .mainLogo,
+.sparq-menu-item-nopadding .mainLogo {
+  height: 42px;
+  padding: 5px;
+  padding-right: 10px;
+  margin: 0 !important;
+}
+
+.sparqMenu .sparq-menu-link {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+.sparqMenu .k-item.k-menu-item.k-state-hover:not(.k-state-disabled),
+.sparqMenu .k-item.k-menu-item.k-state-focused:not(.k-state-disabled) {
+    background-color: #DDD;
+}
+
+.sparqMenu > li.sparq-menu-item > ul, 
+.k-menu > .k-item.k-menu-item > ul {
+    display: none;
+}
+
+.table-striped tbody tr:nth-of-type(odd),
+ul.list-striped > li:nth-child(odd),
+ol.list-striped > li:nth-child(odd) {
+    background-color: #fff;
+    box-shadow: inset 0 0 0 9999px rgba(0, 0, 0, 0.05);
+}
+
+ul.list-striped > li {
+  border-top: 1px solid #ddd;
+  padding: 8px;
+}
+
+body {
+  padding-bottom: 20px;
+}
+
+.body-content {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.messagelist {
+  margin-top: 1em;
+}
+
+#sparqUserMenuBar .sparqMenu select#sparqMenuOrganizationSelect
+{
+    padding-left: 4px;
+    margin-left: -4px;
+}
+#sparqUserMenuBar .sparqMenu select#sparqMenuOrganizationSelect
+,#sparqUserMenuBar .sparqMenu select.sparqMenuOrganizationSelect_partner
+{
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+    #sparqUserMenuBar .sparqMenu .usersName, #sparqUserMenuBar .sparqMenu li ul, #sparqUserMenuBar .sparqMenu li ul li, #sparqUserMenuBar .sparqMenu li .singleSchoolName, #sparqUserMenuBar .sparqMenu #sparqMenuOrganizationSelect, #sparqUserMenuBar .sparqMenu .sparqMenuOrganizationSelect_partner, #sparqUserMenuBar .sparqMenu #sparqMenuOrganizationSelect_width_tmp {
+        font-size: 16px;
+    }
+
+#sparqUserMenuBar .organizationSelectForm select, #sparqUserMenuBar .organizationSelectForm select:hover {
+    color: #DDD;
+}
+
+#sparqUserMenuBar .organizationSelectForm select {
+    border-radius: 3px;
+    background-color: transparent;
+    border-color: transparent;
+}
+
+#sparqUserMenuBar #sparqUser-Menu > li.no-padding > .k-link {
+    padding: 0;
+}
+
+.sparq-menu-item.sparq-menu-item-nopadding, .sparq-menu-item.sparq-menu-item-nopadding .k-link {
+    padding: 0 !important;
+}
+
+li.k-item, 
+.k-menu:not(.k-context-menu)>.k-item,
+li.k-item.k-state-hover, 
+li.k-item:hover, 
+.k-menu:not(.k-context-menu)>.k-item.k-state-hover, 
+.k-menu:not(.k-context-menu)>.k-item:hover,
+.k-menu.sparq-menu:not(.k-context-menu) > .k-item,
+.k-menu.sparq-menu:not(.k-context-menu) > .k-item.k-state-hover,
+.k-menu.sparq-menu:not(.k-context-menu) > .k-item:hover
+{
+    color: rgb(51, 51, 51);
+}
+li.k-item .fa, li.k-item.sparq-menu-item, li.k-item.sparq-menu-item .fa, li.k-item.sparq-menu-item .usersName {
+    color: #DDD;
+}
+
+.sidebar
+{
+    position: fixed;
+    overflow: auto;
+}
+.sidebar.sidebar-right {
+    right: -100%;
+}
+
+.k-menu-item {
+    border-width: 0;
+    outline: 0;
+    display: flex;
+    flex: 0 0 auto;
+    position: relative;
+}
+.k-menu-horizontal {
+    flex-direction: row;
+}
+.k-menu {
+    border-width: 0;
+    border-style: solid;
+    box-sizing: border-box;
+    outline: 0;
+    font-size: 14px;
+    line-height: 1.4285714286;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    position: relative;
+    cursor: default;
+}
+
+.displayNone {
+  display: none;
+}
+
+.k-menu-horizontal>.k-menu-item+.k-menu-item.margin-left-auto,
+.margin-left-auto {
+    margin-left: auto;
+}
+.margin-right-auto {
+    margin-right: auto;
+}
+</style>
+
+
+
+<style>
+    @media (prefers-reduced-motion: reduce) {
+        #skiptocontent a {
+            transition-duration: 0.001ms !important;
+        }
+    }
+
+    #skiptocontent a {
+        padding: 6px;
+        position: absolute;
+        top: -40px;
+        left: 0px;
+        color: white;
+        border-right: 1px solid white;
+        border-bottom: 1px solid white;
+        border-bottom-right-radius: 8px;
+        background: #BF1722;
+        -webkit-transition: top 1s ease-out;
+        transition: top 1s ease-out;
+        z-index: 100;
+    }
+
+        #skiptocontent a:focus {
+            position: absolute;
+            left: 0px;
+            top: 0px;
+            outline-color: transparent;
+            -webkit-transition: top .1s ease-in;
+            transition: top .1s ease-in;
+        }
+</style>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" type="text/javascript"></script>
+<script>window.jQuery || document.write('<script src="https://cdn1.sparqdata.com/SharedContent/scripts/jquery.3.6.0.min.js">\x3C/script>')</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js" type="text/javascript"></script>
+<script>window.jQuery.fn.popover || document.write('<script src="https://cdn1.sparqdata.com/SharedContent/scripts/bootstrap.4.6.0.min.js">\x3C/script>')</script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js" type="text/javascript" defer="defer"></script>
+
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/kendo.all.min.2021.3.914.js" type="text/javascript"></script>
+
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/jquery.timepicker.min.js" type="text/javascript" defer="defer"></script>
+
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/jquery.sidebar.min.js" type="text/javascript" defer="defer"></script>
+
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/jquery.sidebarFullscreen.1.js" type="text/javascript" defer="defer"></script>
+
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/shared.header.5.js" type="text/javascript" defer="defer"></script>
+
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/autosize.min.js" type="text/javascript" defer="defer"></script>
+
+
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/kendoResponsiveMenu.2.js" type="text/javascript"></script>
+<script>window.jQuery.fn.kendoResponsiveMenu || document.write('<script src="https://backuplogon.sparqdata.com/SharedContent/scripts/kendoResponsiveMenu.2.js">\x3C/script>')</script>
+<link href="https://cdn2.sparqdata.com/Site.60.css" rel="stylesheet" type="text/css" />
+    <link href="https://kontentsites-prod.azurewebsites.net/static/assets/boardbook/css/premier.css" rel="stylesheet" type="text/css" />
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/signalr@8.0.7.js" type='text/javascript'></script>
+
+    
+    <script src="https://cdn1.sparqdata.com/SharedContent/scripts/js.cookie.2.1.4.min.js" type="text/javascript" defer="defer"></script>
+
+<script src="https://cdn1.sparqdata.com/SharedContent/scripts/shared.footer.25.js" type="text/javascript" defer="defer"></script>
+
+    <script src="https://cdn2.sparqdata.com/Scripts/Site.3.js" type="text/javascript" defer="defer"></script>
+    
+</head>
+<body>
+    <div id="fullscreenContainer">
+        <header>
+            <div id="skiptocontent"><a href="#DisplayHeader" class="">skip to main content</a></div>
+            
+                
+            
+                
+
+<nav id="sparqUserMenuBar" class="sparqMenuBar">
+    <ul class="displayNone sparqMenu showAsFlexNotBlock" id="sparqUser-Menu" aria-label="Site features">
+
+                        <li class="sparq-menu-item  margin-left-auto" tabindex="-1">
+                            <a href="/Search/Index/3199?returnurl=/Public/Organization/3199" aria-label="search" tabindex="-1">
+                                <i class="fa fa-search sparq-menu-link"></i>
+                            </a>
+                        </li>
+            <li class="sparq-menu-item " id="sparq-menu-help-item" tabindex="-1">
+                <i class="fa fa-question-circle open-menu-onclick sparq-menu-link" aria-label="help" role="button"></i>
+
+
+                <ul aria-label="Help">
+                        <li>
+                            <a href="/Help/SectionPublicPage"  class="showHelpInDialog">
+                                <i class="fa fa-question-circle"></i>
+                                Public Page Help
+                            </a>
+                        </li>
+
+
+
+
+
+                    <li>
+                        <a href="/SparqMenu/HelpForMenuBar" class="showHelpInDialog">
+                            <i class="fa fa-question-circle"></i>
+                            BoardBook Menu Bar Help
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="/SparqMenu/SiteCompatibility">
+                            <i class="fa fa-question"></i>
+                            Check Your Device's Compatibility
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/SparqMenu/HelpForNightlyMaintenanceWindow" class="showHelpInDialog">
+                            <i class="fa fa-wrench"></i>
+                            Nightly Maintenance Window: Midnight to 5 AM Central Time
+                        </a>
+                    </li>
+
+
+                </ul>
+
+                <div class="displayNone" id="SparqMenu_HelpDialog" title="Help!">
+    <div id="SparqMenu_HelpDialog_Loading">
+        <i class="fa fa-spinner fa-pulse"></i>
+        Loading Help...
+    </div>
+    <div id="SparqMenu_HelpDialog_Section">
+    </div>
+</div>
+
+            </li>
+
+        <li class="sparq-menu-item sparq-menu-item-nopadding" tabindex="-1">
+                <a href="https://www.boardbook.org/home.aspx" target="_blank" class="mainLogoLink" tabindex="-1">
+                    <img src="https://cdn1.sparqdata.com/SharedContent/themes/boardbook/boardbooklogo.png" class="mainLogo" alt="BoardBook Logo" />
+                </a>
+        </li>
+    </ul>
+
+
+<input name="__RequestVerificationToken" type="hidden" value="CfDJ8Fdzrs7xxJRCuos7D8CY88yisrvBrJQtHBvUNImjdjsgurtK6p0Uf7_SiHEEpQ6AQFau5lKGtreX8A9Hu2FhvyFpW-FnoLHevcYEp_hw8yqHjn3x2D-kb6IV9q3nNq7y2Z2qWCMmAsRfDMoYwqk-U14" /></nav>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-173108447-3"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-173108447-3');
+</script>
+
+
+
+<script>
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty('--scrollbar-width', `${scrollbarWidth}px`);
+    
+    var kmSparq = $("#sparqUser-Menu");
+    if (kmSparq && kmSparq.length > 0) {
+        kmSparq.kendoMenu({
+            openOnClick: true
+        });
+
+        kmSparq.bind("open", function () {
+            var found = kmSparq.find(".sparq-menu-item[id][aria-expanded=true]");
+            if (found)
+                kmSparq.close("#" + found.attr("id"));
+        });
+
+        var menu = kmSparq.data("kendoMenu");
+        menu.enable(".disable", false);
+
+        //kicks the spacer out of the keyboard navigation
+        kmSparq.find(".not-navigable").removeClass("k-item");
+
+        kmSparq.show().removeClass("displayNone");
+
+        var toActivate = kmSparq.find(".open-menu-onclick");
+        toActivate.keydown(function (event) {
+            if (event.key === " " || event.key === "Enter" || event.key === "Spacebar") {
+                // Prevent the default action to stop scrolling when space is pressed
+                event.preventDefault();
+
+                var menuItem = $(this).parents(".sparq-menu-item[id]");
+                if (menuItem.attr("aria-expanded") !== "true")
+                    menu.open("#" + menuItem.attr("id"));
+                else
+                    menu.close("#" + menuItem.attr("id"));
+            }
+            else if (event.keyCode === 27 || event.key === "Escape") {
+                var menuItem = $(this).parents(".sparq-menu-item[id]");
+                if (menuItem.attr("aria-expanded") === "true")
+                    menu.close("#" + menuItem.attr("id"));
+            }
+        });
+    }
+</script>
+
+
+
+
+
+                        <nav class="navbar-collapse" id="kendoMenu-Main">
+            <ul class="nav navbar-nav displayNone" id="kendoMenu-Inner" aria-label="Burlington USD 244 information">
+                <li>
+                    <a href="/Public/Organization/3199" id="home-menu-link">
+                        <span class="fa fa-home"></span>
+                        Home
+                    </a>
+                </li>
+
+            </ul>
+            <script>
+                var km = $("#kendoMenu-Inner");
+                km.kendoResponsiveMenu({
+                    openOnClick: {
+                        rootMenuItems: true,
+                        subMenuItems: false
+                    }
+                });
+                km.show();
+            </script>
+        </nav>
+
+        </header>       
+
+
+        <div class="container body-content">
+            
+                    <div class="displaymessages ui-widget">
+        <div class="messagelist ui-state-error displayNone" id="messages-errors">
+        </div>
+        <div class="messagelist ui-state-highlight displayNone" id="messages-warns">
+        </div>
+        <div class="messagelist ui-state-highlight displayNone" id="messages-infos">
+        </div>
+    </div>
+
+
+        </div>
+
+        
+            <div id="DisplayHeader">
+                <div class="container body-content">
+                        <h1>Burlington USD 244 Public View</h1>
+                </div>
+            </div>
+
+        
+        <div class=" body-content">
+            <main id="MainPage">
+                
+
+<div class="row margin-top-10">
+        <div class="col-lg-7 col-md-12">
+                <h2>Burlington USD 244 Meetings</h2>
+                    <table class="table table-striped" id="PublicMeetingsTable">
+                        <thead>
+                            <tr class="header">
+                                <th>
+                                    Meeting
+                                </th>
+                                <th>
+                                    Meeting Location
+                                </th>
+                                <th>
+                                    Details
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            November 9, 2026 at 7:00 PM - November Regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-774641-description'>District Office</span><br /><span id='location28128-774641-line1'>301 Neosho Street </span><br /><span id='location28128-774641-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-774641-description location28128-774641-line1 location28128-774641-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=774641">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=774641">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            October 23, 2026 at 11:30 AM - October Special Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-773746-description'>District Office</span><br /><span id='location28128-773746-line1'>301 Neosho Street </span><br /><span id='location28128-773746-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-773746-description location28128-773746-line1 location28128-773746-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=773746">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=773746">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            October 12, 2026 at 7:00 PM - October Regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-768147-description'>District Office</span><br /><span id='location28128-768147-line1'>301 Neosho Street </span><br /><span id='location28128-768147-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-768147-description location28128-768147-line1 location28128-768147-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=768147">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=768147">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            October 12, 2026 at 6:00 PM - Linkage: Ministerial Alliance
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-768143-description'>District Office</span><br /><span id='location28128-768143-line1'>301 Neosho Street </span><br /><span id='location28128-768143-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-768143-description location28128-768143-line1 location28128-768143-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=768143">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=768143">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            September 14, 2026 at 7:00 PM - September Regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-763094-description'>District Office</span><br /><span id='location28128-763094-line1'>301 Neosho Street </span><br /><span id='location28128-763094-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-763094-description location28128-763094-line1 location28128-763094-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=763094">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=763094">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            September 14, 2026 at 6:45 PM - Budget Hearing
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-766776-description'>District Office</span><br /><span id='location28128-766776-line1'>301 Neosho Street </span><br /><span id='location28128-766776-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-766776-description location28128-766776-line1 location28128-766776-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=766776">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=766776">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            August 12, 2026 at 6:00 PM - Board Retreat
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-760380-description'>District Office</span><br /><span id='location28128-760380-line1'>301 Neosho Street </span><br /><span id='location28128-760380-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-760380-description location28128-760380-line1 location28128-760380-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=760380">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=760380">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            August 10, 2026 at 7:00 PM - August Regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-756243-description'>District Office</span><br /><span id='location28128-756243-line1'>301 Neosho Street </span><br /><span id='location28128-756243-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-756243-description location28128-756243-line1 location28128-756243-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=756243">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=756243">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            July 27, 2026 at 6:00 PM - Special/Goal Setting Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-757273-description'>District Office</span><br /><span id='location28128-757273-line1'>301 Neosho Street </span><br /><span id='location28128-757273-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-757273-description location28128-757273-line1 location28128-757273-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=757273">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=757273">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            July 13, 2026 at 7:00 PM - July Regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-752630-description'>District Office</span><br /><span id='location28128-752630-line1'>301 Neosho Street </span><br /><span id='location28128-752630-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-752630-description location28128-752630-line1 location28128-752630-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=752630">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=752630">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            June 8, 2026 at 7:00 PM - June Regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28806-747986-description'>BHS Multi Media Room</span><br /><span id='location28806-747986-line1'>830 Cross Street</span><br /><span id='location28806-747986-csz'>Burlington , KS 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=830+Cross+Street%2c+Burlington+%2c+KS+66839' target='_blank' class='nowrap' aria-describedby='location28806-747986-description location28806-747986-line1 location28806-747986-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=747986">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=747986">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            June 8, 2026 at 6:00 PM - Linkage Meeting:  Administrators &amp; Debriefing
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28806-748170-description'>BHS Multi Media Room</span><br /><span id='location28806-748170-line1'>830 Cross Street</span><br /><span id='location28806-748170-csz'>Burlington , KS 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=830+Cross+Street%2c+Burlington+%2c+KS+66839' target='_blank' class='nowrap' aria-describedby='location28806-748170-description location28806-748170-line1 location28806-748170-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=748170">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=748170">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            May 18, 2026 at 5:30 PM - Special Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-746673-description'>District Office</span><br /><span id='location28128-746673-line1'>301 Neosho Street </span><br /><span id='location28128-746673-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-746673-description location28128-746673-line1 location28128-746673-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=746673">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=746673">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            May 11, 2026 at 7:00 PM - May Regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28806-743442-description'>BHS Multi Media Room</span><br /><span id='location28806-743442-line1'>830 Cross Street</span><br /><span id='location28806-743442-csz'>Burlington , KS 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=830+Cross+Street%2c+Burlington+%2c+KS+66839' target='_blank' class='nowrap' aria-describedby='location28806-743442-description location28806-743442-line1 location28806-743442-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=743442">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=743442">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            April 20, 2026 at 6:00 PM - Special Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-741156-description'>District Office</span><br /><span id='location28128-741156-line1'>301 Neosho Street </span><br /><span id='location28128-741156-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-741156-description location28128-741156-line1 location28128-741156-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=741156">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=741156">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            April 13, 2026 at 7:00 PM - April Regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28806-737386-description'>BHS Multi Media Room</span><br /><span id='location28806-737386-line1'>830 Cross Street</span><br /><span id='location28806-737386-csz'>Burlington , KS 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=830+Cross+Street%2c+Burlington+%2c+KS+66839' target='_blank' class='nowrap' aria-describedby='location28806-737386-description location28806-737386-line1 location28806-737386-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=737386">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=737386">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            April 13, 2026 at 6:00 PM - Linkage Meeting:  Teachers
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28806-737383-description'>BHS Multi Media Room</span><br /><span id='location28806-737383-line1'>830 Cross Street</span><br /><span id='location28806-737383-csz'>Burlington , KS 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=830+Cross+Street%2c+Burlington+%2c+KS+66839' target='_blank' class='nowrap' aria-describedby='location28806-737383-description location28806-737383-line1 location28806-737383-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=737383">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=737383">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            March 25, 2026 at 6:00 PM - BES Facilities Work Session
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Working                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-737167-description'>District Office</span><br /><span id='location28128-737167-line1'>301 Neosho Street </span><br /><span id='location28128-737167-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-737167-description location28128-737167-line1 location28128-737167-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=737167">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=737167">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            March 25, 2026 at 5:45 PM - Special Meeting - March 25, 2026
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-737170-description'>District Office</span><br /><span id='location28128-737170-line1'>301 Neosho Street </span><br /><span id='location28128-737170-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-737170-description location28128-737170-line1 location28128-737170-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=737170">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=737170">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            March 9, 2026 at 7:00 PM - March Regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-732842-description'>District Office</span><br /><span id='location28128-732842-line1'>301 Neosho Street </span><br /><span id='location28128-732842-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-732842-description location28128-732842-line1 location28128-732842-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=732842">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=732842">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            March 9, 2026 at 6:00 PM - Linkage Meeting:  Site Council and Principals
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-734948-description'>District Office</span><br /><span id='location28128-734948-line1'>301 Neosho Street </span><br /><span id='location28128-734948-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-734948-description location28128-734948-line1 location28128-734948-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=734948">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=734948">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            February 9, 2026 at 7:00 PM - February Regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-728182-description'>District Office</span><br /><span id='location28128-728182-line1'>301 Neosho Street </span><br /><span id='location28128-728182-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-728182-description location28128-728182-line1 location28128-728182-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=728182">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=728182">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            February 2, 2026 at 6:00 PM - Special Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-729807-description'>District Office</span><br /><span id='location28128-729807-line1'>301 Neosho Street </span><br /><span id='location28128-729807-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-729807-description location28128-729807-line1 location28128-729807-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=729807">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=729807">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            January 29, 2026 at 6:00 PM - Superintendent Search - Interview
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-728750-description'>District Office</span><br /><span id='location28128-728750-line1'>301 Neosho Street </span><br /><span id='location28128-728750-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-728750-description location28128-728750-line1 location28128-728750-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=728750">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=728750">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            January 28, 2026 at 6:00 PM - Superintendent Search - Interview
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-728758-description'>District Office</span><br /><span id='location28128-728758-line1'>301 Neosho Street </span><br /><span id='location28128-728758-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-728758-description location28128-728758-line1 location28128-728758-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=728758">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=728758">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            January 27, 2026 at 6:00 PM - Superintendent Search - Interview
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-728753-description'>District Office</span><br /><span id='location28128-728753-line1'>301 Neosho Street </span><br /><span id='location28128-728753-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-728753-description location28128-728753-line1 location28128-728753-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=728753">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=728753">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            January 22, 2026 at 6:00 PM - Superintendent Search
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-727861-description'>District Office</span><br /><span id='location28128-727861-line1'>301 Neosho Street </span><br /><span id='location28128-727861-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-727861-description location28128-727861-line1 location28128-727861-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=727861">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=727861">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            January 22, 2026 at 11:30 AM - Special Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-728048-description'>District Office</span><br /><span id='location28128-728048-line1'>301 Neosho Street </span><br /><span id='location28128-728048-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-728048-description location28128-728048-line1 location28128-728048-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=728048">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=728048">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            January 12, 2026 at 7:00 PM - January Regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-723925-description'>District Office</span><br /><span id='location28128-723925-line1'>301 Neosho Street </span><br /><span id='location28128-723925-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-723925-description location28128-723925-line1 location28128-723925-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=723925">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=723925">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            January 5, 2026 at 6:00 PM - Linkage Meeting:  Alumni
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-724977-description'>District Office</span><br /><span id='location28128-724977-line1'>301 Neosho Street </span><br /><span id='location28128-724977-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-724977-description location28128-724977-line1 location28128-724977-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=724977">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=724977">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            December 22, 2025 at 11:30 AM - Special Meeting - December 22, 2025
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-723812-description'>District Office</span><br /><span id='location28128-723812-line1'>301 Neosho Street </span><br /><span id='location28128-723812-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-723812-description location28128-723812-line1 location28128-723812-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=723812">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=723812">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            December 8, 2025 at 7:00 PM - December 2025 Regular Board Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-720452-description'>District Office</span><br /><span id='location28128-720452-line1'>301 Neosho Street </span><br /><span id='location28128-720452-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-720452-description location28128-720452-line1 location28128-720452-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=720452">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=720452">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            November 20, 2025 at 7:00 PM - Special Meeting - November 20, 2025
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-719415-description'>District Office</span><br /><span id='location28128-719415-line1'>301 Neosho Street </span><br /><span id='location28128-719415-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-719415-description location28128-719415-line1 location28128-719415-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=719415">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=719415">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            November 10, 2025 at 7:00 PM - November regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-714123-description'>District Office</span><br /><span id='location28128-714123-line1'>301 Neosho Street </span><br /><span id='location28128-714123-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-714123-description location28128-714123-line1 location28128-714123-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=714123">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=714123">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            November 3, 2025 at 4:00 PM - Special Meeting - November 3, 2025
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-716280-description'>District Office</span><br /><span id='location28128-716280-line1'>301 Neosho Street </span><br /><span id='location28128-716280-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-716280-description location28128-716280-line1 location28128-716280-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Meeting/Supplementals/3199?meeting=716280">Supplemental Resources</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=716280">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=716280">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            October 22, 2025 at 1:00 PM - Special Meeting - October 22, 2025
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-714783-description'>District Office</span><br /><span id='location28128-714783-line1'>301 Neosho Street </span><br /><span id='location28128-714783-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-714783-description location28128-714783-line1 location28128-714783-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=714783">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=714783">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            October 22, 2025 at 12:45 PM - Special Meeting - October 22, 2025
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-715097-description'>District Office</span><br /><span id='location28128-715097-line1'>301 Neosho Street </span><br /><span id='location28128-715097-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-715097-description location28128-715097-line1 location28128-715097-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=715097">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=715097">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            October 13, 2025 at 7:00 PM - October Regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-710141-description'>District Office</span><br /><span id='location28128-710141-line1'>301 Neosho Street </span><br /><span id='location28128-710141-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-710141-description location28128-710141-line1 location28128-710141-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=710141">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=710141">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            October 13, 2025 at 6:00 PM - Linkage Meeting:  Ministerial Alliance
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-712786-description'>District Office</span><br /><span id='location28128-712786-line1'>301 Neosho Street </span><br /><span id='location28128-712786-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-712786-description location28128-712786-line1 location28128-712786-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=712786">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=712786">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            September 12, 2025 at 11:30 AM - Special Meeting - September 12, 2025
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-709369-description'>District Office</span><br /><span id='location28128-709369-line1'>301 Neosho Street </span><br /><span id='location28128-709369-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-709369-description location28128-709369-line1 location28128-709369-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=709369">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=709369">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            September 10, 2025 at 5:30 PM - Board Retreat
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Working                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-705716-description'>District Office</span><br /><span id='location28128-705716-line1'>301 Neosho Street </span><br /><span id='location28128-705716-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-705716-description location28128-705716-line1 location28128-705716-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=705716">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=705716">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            September 8, 2025 at 7:00 PM - September Regular Board Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-706555-description'>District Office</span><br /><span id='location28128-706555-line1'>301 Neosho Street </span><br /><span id='location28128-706555-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-706555-description location28128-706555-line1 location28128-706555-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=706555">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=706555">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            September 8, 2025 at 6:45 PM - Budget Hearing
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-706704-description'>District Office</span><br /><span id='location28128-706704-line1'>301 Neosho Street </span><br /><span id='location28128-706704-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-706704-description location28128-706704-line1 location28128-706704-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=706704">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=706704">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            September 8, 2025 at 6:30 PM - Revenue Neutral Rate Hearing
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-706685-description'>District Office</span><br /><span id='location28128-706685-line1'>301 Neosho Street </span><br /><span id='location28128-706685-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-706685-description location28128-706685-line1 location28128-706685-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=706685">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=706685">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            August 11, 2025 at 7:00 PM - August Regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-702353-description'>District Office</span><br /><span id='location28128-702353-line1'>301 Neosho Street </span><br /><span id='location28128-702353-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-702353-description location28128-702353-line1 location28128-702353-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=702353">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=702353">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            July 14, 2025 at 7:00 PM - July Regular Board Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-696624-description'>District Office</span><br /><span id='location28128-696624-line1'>301 Neosho Street </span><br /><span id='location28128-696624-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-696624-description location28128-696624-line1 location28128-696624-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=696624">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=696624">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            July 1, 2025 at 11:30 AM - Special Meeting - July 1, 2025
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-697173-description'>District Office</span><br /><span id='location28128-697173-line1'>301 Neosho Street </span><br /><span id='location28128-697173-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-697173-description location28128-697173-line1 location28128-697173-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=697173">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=697173">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            June 30, 2025 at 6:00 PM - Board Work Session - KASB Leadership Services
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Working                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-697157-description'>District Office</span><br /><span id='location28128-697157-line1'>301 Neosho Street </span><br /><span id='location28128-697157-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-697157-description location28128-697157-line1 location28128-697157-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=697157">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=697157">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            June 9, 2025 at 7:00 PM - June Regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28806-692393-description'>BHS Multi Media Room</span><br /><span id='location28806-692393-line1'>830 Cross Street</span><br /><span id='location28806-692393-csz'>Burlington , KS 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=830+Cross+Street%2c+Burlington+%2c+KS+66839' target='_blank' class='nowrap' aria-describedby='location28806-692393-description location28806-692393-line1 location28806-692393-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=692393">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=692393">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            June 9, 2025 at 6:00 PM - Linkage Meeting: Administrative Team
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Closed                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28806-693904-description'>BHS Multi Media Room</span><br /><span id='location28806-693904-line1'>830 Cross Street</span><br /><span id='location28806-693904-csz'>Burlington , KS 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=830+Cross+Street%2c+Burlington+%2c+KS+66839' target='_blank' class='nowrap' aria-describedby='location28806-693904-description location28806-693904-line1 location28806-693904-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=693904">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=693904">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            May 12, 2025 at 7:00 PM - May Regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-686187-description'>District Office</span><br /><span id='location28128-686187-line1'>301 Neosho Street </span><br /><span id='location28128-686187-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-686187-description location28128-686187-line1 location28128-686187-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=686187">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=686187">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            April 21, 2025 at 11:30 AM - April Special Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Special                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-685856-description'>District Office</span><br /><span id='location28128-685856-line1'>301 Neosho Street </span><br /><span id='location28128-685856-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-685856-description location28128-685856-line1 location28128-685856-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=685856">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=685856">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            April 14, 2025 at 7:00 PM - April Regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-680651-description'>District Office</span><br /><span id='location28128-680651-line1'>301 Neosho Street </span><br /><span id='location28128-680651-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-680651-description location28128-680651-line1 location28128-680651-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=680651">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=680651">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            April 14, 2025 at 6:00 PM - Linkage Meeting:  Teachers
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Closed                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-684997-description'>District Office</span><br /><span id='location28128-684997-line1'>301 Neosho Street </span><br /><span id='location28128-684997-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-684997-description location28128-684997-line1 location28128-684997-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=684997">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=684997">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            March 10, 2025 at 7:00 PM - March Regular Meeting
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-677658-description'>District Office</span><br /><span id='location28128-677658-line1'>301 Neosho Street </span><br /><span id='location28128-677658-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-677658-description location28128-677658-line1 location28128-677658-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=677658">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=677658">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            March 10, 2025 at 6:00 PM - Linkage Meeting:  Site Council and Principals
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Closed                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-677683-description'>District Office</span><br /><span id='location28128-677683-line1'>301 Neosho Street </span><br /><span id='location28128-677683-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-677683-description location28128-677683-line1 location28128-677683-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=677683">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=677683">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            March 7, 2025 at 3:00 PM - Board Work Session - Interview CMAR&#x27;s for BES Project
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Working                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-679958-description'>District Office</span><br /><span id='location28128-679958-line1'>301 Neosho Street </span><br /><span id='location28128-679958-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-679958-description location28128-679958-line1 location28128-679958-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=679958">Agenda</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/Public/Minutes/3199?meeting=679958">Minutes</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                                <tr class=" row-for-board">
+                                    <td>
+                                        <div>
+                                            February 14, 2025 at 7:00 PM - Sample
+                                        </div>
+                                        <div class="margin-top-10">
+                                            <b class="important-page-text">Meeting Type:</b>
+Regular                                        </div>
+                                    </td>
+                                    <td>
+                                        <div><span id='location28128-676600-description'>District Office</span><br /><span id='location28128-676600-line1'>301 Neosho Street </span><br /><span id='location28128-676600-csz'>Burlington, Kansas 66839</span>&nbsp;<span class='nowrap'>[<a href='https://maps.google.com/?q=301+Neosho+Street+%2c+Burlington%2c+Kansas+66839' target='_blank' class='nowrap' aria-describedby='location28128-676600-description location28128-676600-line1 location28128-676600-csz'><i class='fa fa-globe'></i> map it</a>]</span></div>
+                                    </td>
+                                    <td class="nowrap">
+                                        <ul class="list-unstyled">
+                                                <li>
+                                                    <a href="/Public/Agenda/3199?meeting=676600">Agenda</a>
+                                                </li>
+                                        </ul>
+
+                                    
+                                    </td>
+                                </tr>
+                        </tbody>
+                    </table>
+
+        </div>
+
+        <div class="col-lg-5 col-md-12">
+            <div id="loadDocumentsIntoSection" data-loadurl="/Public/OrganizationDocuments/3199?showDocumentsOnPublic=True&amp;showPoliciesOnPublic=True">
+                <i class='fa fa-spinner fa-pulse'></i> Checking for More Information...
+            </div>
+        </div>
+</div>
+
+
+<script src="https://cdn2.sparqdata.com/Scripts/PublicOrganization.6.js" type="text/javascript"></script>
+
+
+
+            </main>
+            <hr />
+            
+            <footer id="footer">
+                    <div>
+                        <div class="text-center">
+<div class="margin-bottom-7"><a href="mailto:support@boardbook.org">support@boardbook.org</a></div>
+
+<div class="margin-bottom-7">888.587.2665</div>
+</div>
+
+                    </div>
+                <div class="display-none">
+                    Copyright &copy; 2015-2026. Sparq Data Solutions Inc. - All Rights Reserved.
+                </div>
+                    <div class="row legal-links">
+                            <div class="col-sm-12 col-md-6">
+                                <a href="/Home/Privacy">
+                                    Privacy Policy
+                                </a>
+                            </div>
+                            <div class="col-sm-12 col-md-6">
+                                <a href="/Home/Terms">
+                                    Terms and Conditions of Use
+                                </a>
+                            </div>
+                    </div>
+                <div id="footer-logo-section">
+                    <a href="https://www.boardbook.org/home.aspx" target="_blank">
+                        <img alt="BoardBook footer logo" src="https://cdn1.sparqdata.com/SharedContent/themes/boardbook/boardbooklogo.png" id="footer-logo" />
+                    </a>
+                </div>
+            </footer>
+        </div>
+    </div>
+    
+    
+</body>
+</html>
