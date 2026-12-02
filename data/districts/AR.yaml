@@ -2254,12 +2254,12 @@ districts:
   - name: Little Rock School District
     county: Pulaski
     nces_id: "0509000"
-    status: silent
-    source: https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3892/Lrsd/aebc4362-065c-494e-8ccc-d38b2c3a4645/Handbook-2025.FINAL-POST.pdf?disposition=inline
-    quote: null
-    last_verified: 2026-09-26
+    status: bans
+    source: https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/3892/LRSD/3388092/Section_4_-_STUDENTS.pdf
+    quote: September 27, 2019 Page 92 4.39—CORPORAL PUNISHMENT The Little Rock School Board prohibits the use of corporal punishment by any employee of the District against any student.
+    last_verified: 2026-12-02
     legacy_status: bans
-    notes: 2 documents found by searching for the district's handbook, code of conduct and board policy and read in full on 2026-09-26; none mentions corporal punishment. State law permits the practice where a district has not prohibited it, so with no written rule it runs on custom; the board policy manual was not located by search or vendor lookup. Identity is name and state matched against the federal LEA directory.
+    notes: "Found by searching for the district's policy document and read 2026-12-02 (nightly). `quotes` carries every rule-bearing sentence in document order. Whose document: not on the district's own website (core-docs.s3.amazonaws.com); read in full, the document names the district and Arkansas (65 mentions) and no other state more often."
     contact:
       district_email: jermall.wright@lrsd.org
       superintendent: Wright, Jermall
@@ -2283,6 +2283,11 @@ districts:
         quote: null
         retrieved: 2026-09-26
         by: Mothership (search + read)
+    quotes:
+      - September 27, 2019 Page 92 4.39—CORPORAL PUNISHMENT The Little Rock School Board prohibits the use of corporal punishment by any employee of the District against any student.
+      - September 27, 2019 Page 92 4.39—CORPORAL PUNISHMENT The Little Rock School Board prohibits the use of corporal punishment by any employee of the District against any student.
+      - September 27, 2019 Page 92 4.39—CORPORAL PUNISHMENT The Little Rock School Board prohibits the use of corporal punishment by any employee of the District against any student.
+      - September 27, 2019 Page 92 4.39—CORPORAL PUNISHMENT The Little Rock School Board prohibits the use of corporal punishment by any employee of the District against any student.
   - name: Lonoke School District
     county: Lonoke
     nces_id: "0509060"
