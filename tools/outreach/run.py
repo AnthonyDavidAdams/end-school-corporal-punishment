@@ -184,6 +184,8 @@ def body_for(r):
         return messages.perspective_ask(r, USER)
     if k == "group":
         return messages.group_note(r, USER)
+    if k == "association_director":   # one board member who also sits on a state association board; the text is written per person and read by Anthony before release
+        return r["custom_body"].rstrip() + "\n\n" + messages.sig(USER) + "\n"
     return messages.ask_policy(r, USER, r.get("compliment"))
 
 # ---------------------------------------------------------------- send
@@ -269,7 +271,7 @@ def send(limit=25):
                 r["history"] = {"thread_on": last["id"], "last_at": last["sent_at"], "first_at": prior[0]["sent_at"], "they_replied": heard, "threads": len(prior)}
         subject = r.get("subject") or subject_for(r)
         r["subject"] = subject; r.setdefault("kind", "policy")
-        if r["kind"] not in ("formal_request", "retraction", "certificate_reissue", "perspective", "group"): ensure_compliment(r)
+        if r["kind"] not in ("formal_request", "retraction", "certificate_reissue", "perspective", "group", "association_director"): ensure_compliment(r)
         mid = f"<escp-{r['id']}@earthpilot.org>"
         m = EmailMessage(); m["From"] = FROM; m["To"] = ", ".join([r["to"]] + (r.get("cc") or [])); m["Subject"] = subject; m["Message-ID"] = mid
         m["Date"] = email.utils.formatdate(localtime=True); m["X-ESCP-Request"] = r["id"]; r["body"] = body_for(r); m.set_content(r["body"])
