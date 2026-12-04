@@ -70,8 +70,9 @@ echo "slice: $COUNT districts"
 # outside it and the scan agents are told to open it first.
 claude -p "Run the workflow at $REPO/tools/night-run.workflow.js with the districts in $LOG/slice.json as its args: read that file and pass its parsed contents as the args value. The scanning contract the agents must follow is at $REPO/tools/night-run.brief.md. When the workflow finishes, write its findings array as JSON to $LOG/found.json and nothing else. Do not merge, do not edit the record, do not commit, do not deploy." \
   --permission-mode bypassPermissions > "$LOG/scan.log" 2>&1
+[ -s "$LOG/found.json" ] || { echo "no findings written; see scan.log"; exit 1; }
 if [ "$MODE" = unfiled ]; then
-  # Counted whether or not anything was found: twice at most, a week apart, then it stays on
+  # Counted once a scan has run, whether or not it found the rule: twice at most, a week apart, then it stays on
   # `run.py unfiled` for a person.
   python3 - "$LOG/slice.json" <<'PY'
 import sys, json, fcntl, datetime
@@ -85,7 +86,6 @@ with open("data/outreach/requests.json.lock", "w") as lk:
     run.save(reqs)
 PY
 fi
-[ -s "$LOG/found.json" ] || { echo "no findings written; see scan.log"; exit 1; }
 echo "scanned: $(node -e 'console.log(require(process.argv[1]).length)' "$LOG/found.json") findings"
 
 # 3. Verify every quote against its live source. This is the gate.
