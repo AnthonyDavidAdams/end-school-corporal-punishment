@@ -1,4 +1,4 @@
-# Experiment report, 2026-11-08
+# Experiment report, 2026-11-29
 
 ### ask_policy
 
@@ -6,7 +6,8 @@ Does saying who we are and why up front, and asking only for a link, get more re
 
 | variant | name | approved | sent | first | last | reply at 7d | win at 14d | win at 30d |
 |---|---|---|---:|---|---|---:|---:|---:|
-| A | friend's note | yes | 593 | 2026-10-10 | 2026-10-12 | 17% (103/593) | 16% (93/593) | n/a (0/0) |
+| A | friend's note | yes | 629 | 2026-10-10 | 2026-11-14 | 16% (103/629) | 15% (93/629) | 16% (94/593) |
+| B | who and why, link only | no | 43 | 2026-11-11 | 2026-11-13 | 0% (0/43) | 0% (0/43) | n/a (0/0) |
 
 ### align_policy
 
@@ -14,9 +15,9 @@ Does a shorter invitation with the model sentence inline and a link, no attachme
 
 | variant | name | approved | sent | first | last | reply at 7d | win at 14d | win at 30d |
 |---|---|---|---:|---|---|---:|---:|---:|
-| ? | ? |  | 12 | 2026-10-28 | 2026-10-28 | 0% (0/12) | n/a (0/0) | n/a (0/0) |
-| A | full invitation, brief attached | yes | 38 | 2026-10-12 | 2026-10-12 | 0% (0/38) | 0% (0/38) | n/a (0/0) |
-| B | short, sentence inline, link | no | 2 | 2026-10-28 | 2026-10-28 | 0% (0/2) | n/a (0/0) | n/a (0/0) |
+| ? | ? |  | 12 | 2026-10-28 | 2026-10-28 | 0% (0/12) | 0% (0/12) | 0% (0/12) |
+| A | full invitation, brief attached | yes | 325 | 2026-10-12 | 2026-11-27 | 0% (0/170) | 0% (0/49) | 0% (0/38) |
+| B | short, sentence inline, link | no | 267 | 2026-10-28 | 2026-11-28 | 0% (0/126) | 0% (0/7) | 0% (0/2) |
 
 ### ask_research
 

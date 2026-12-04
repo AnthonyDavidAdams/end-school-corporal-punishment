@@ -1,37 +1,37 @@
 {
- "as_of": "2026-11-08T07:30:08",
+ "as_of": "2026-11-29T07:33:16",
  "how": "students covered by a written ban (state law, or the district's own policy where the law permits it), over every public school student in the CRDC 2023-24 count",
  "national": {
   "law": null,
   "districts": {
-   "silent": 589,
-   "bans": 1217,
-   "consent_required": 205,
-   "allows": 1485,
-   "unknown": 63
+   "silent": 451,
+   "bans": 1213,
+   "consent_required": 215,
+   "allows": 1481,
+   "unknown": 199
   },
   "students": {
-   "silent": 3348158,
-   "bans": 10152514,
-   "consent_required": 295943,
-   "allows": 2651614,
-   "unknown": 124093
+   "silent": 2962879,
+   "bans": 10176235,
+   "consent_required": 278832,
+   "allows": 2605288,
+   "unknown": 549088
   },
   "enrollment_unknown_districts": 162,
-  "covered": 37842057,
+  "covered": 37869386,
   "covered_by_state_law": 27777140,
-  "covered_by_district_ban": 10064917,
-  "exposed": 2945568,
-  "unmapped": 3164857,
+  "covered_by_district_ban": 10092246,
+  "exposed": 2884120,
+  "unmapped": 3198976,
   "unrecorded": 3960097,
-  "policy_lag_districts": 826,
-  "policy_lag_students": 1510436,
-  "conflict_districts": 3,
+  "policy_lag_districts": 855,
+  "policy_lag_students": 1564454,
+  "conflict_districts": 0,
   "total_students": 16572322,
   "universe_students": 47888244,
   "states_banned": 34,
   "states_permitting": 17,
-  "covered_share": 0.7902
+  "covered_share": 0.7908
  },
  "states": {
   "AK": {
@@ -55,60 +55,62 @@
   "AL": {
    "law": "legal",
    "districts": {
-    "silent": 20,
-    "bans": 28,
+    "silent": 16,
+    "bans": 25,
     "consent_required": 6,
-    "allows": 73
+    "allows": 73,
+    "unknown": 7
    },
    "students": {
-    "silent": 64143,
-    "bans": 311034,
+    "silent": 56656,
+    "bans": 303727,
     "consent_required": 34399,
-    "allows": 294853
+    "allows": 294853,
+    "unknown": 14794
    },
    "enrollment_unknown_districts": 4,
-   "covered": 311034,
+   "covered": 303727,
    "covered_by_state_law": 0,
-   "covered_by_district_ban": 311034,
+   "covered_by_district_ban": 303727,
    "exposed": 329252,
-   "unmapped": 64143,
+   "unmapped": 71450,
    "unrecorded": 25935,
-   "policy_lag_districts": 18,
+   "policy_lag_districts": 15,
    "policy_lag_students": 81550,
    "conflict_districts": 0,
    "total_students": 704429,
    "universe_students": 730364,
-   "covered_share": 0.4259
+   "covered_share": 0.4159
   },
   "AR": {
    "law": "legal",
    "districts": {
-    "bans": 18,
-    "allows": 140,
-    "silent": 24,
-    "consent_required": 7,
-    "unknown": 3
+    "allows": 142,
+    "silent": 20,
+    "bans": 17,
+    "unknown": 6,
+    "consent_required": 7
    },
    "students": {
-    "bans": 73759,
-    "allows": 181769,
-    "silent": 99727,
-    "consent_required": 8038,
-    "unknown": 0
+    "allows": 187605,
+    "silent": 90143,
+    "bans": 69911,
+    "unknown": 7596,
+    "consent_required": 8038
    },
    "enrollment_unknown_districts": 5,
-   "covered": 73759,
+   "covered": 69911,
    "covered_by_state_law": 0,
-   "covered_by_district_ban": 73759,
-   "exposed": 189807,
-   "unmapped": 99727,
+   "covered_by_district_ban": 69911,
+   "exposed": 195643,
+   "unmapped": 97739,
    "unrecorded": 108432,
-   "policy_lag_districts": 23,
-   "policy_lag_students": 36533,
+   "policy_lag_districts": 27,
+   "policy_lag_students": 51971,
    "conflict_districts": 0,
    "total_students": 363293,
    "universe_students": 471725,
-   "covered_share": 0.1564
+   "covered_share": 0.1482
   },
   "AZ": {
    "law": "legal",
@@ -241,58 +243,60 @@
    "districts": {
     "bans": 22,
     "allows": 8,
-    "silent": 18,
+    "silent": 15,
     "consent_required": 6,
-    "unknown": 1
+    "unknown": 4
    },
    "students": {
-    "bans": 1442577,
+    "bans": 1514214,
     "allows": 27576,
-    "silent": 1059709,
+    "silent": 975325,
     "consent_required": 26627,
-    "unknown": 0
+    "unknown": 12747
    },
    "enrollment_unknown_districts": 1,
-   "covered": 1442577,
+   "covered": 1514214,
    "covered_by_state_law": 0,
-   "covered_by_district_ban": 1442577,
+   "covered_by_district_ban": 1514214,
    "exposed": 54203,
-   "unmapped": 1059709,
+   "unmapped": 988072,
    "unrecorded": 269865,
    "policy_lag_districts": 2,
    "policy_lag_students": 7805,
    "conflict_districts": 0,
    "total_students": 2556489,
    "universe_students": 2826354,
-   "covered_share": 0.5104
+   "covered_share": 0.5357
   },
   "GA": {
    "law": "legal",
    "districts": {
-    "allows": 94,
+    "allows": 96,
     "consent_required": 3,
-    "bans": 32,
-    "silent": 36
+    "bans": 29,
+    "unknown": 9,
+    "silent": 28
    },
    "students": {
-    "allows": 345410,
+    "allows": 365955,
     "consent_required": 5353,
-    "bans": 832321,
-    "silent": 383536
+    "bans": 758069,
+    "unknown": 100553,
+    "silent": 336690
    },
    "enrollment_unknown_districts": 0,
-   "covered": 832321,
+   "covered": 758069,
    "covered_by_state_law": 0,
-   "covered_by_district_ban": 832321,
-   "exposed": 350763,
-   "unmapped": 383536,
+   "covered_by_district_ban": 758069,
+   "exposed": 371308,
+   "unmapped": 437243,
    "unrecorded": 132476,
-   "policy_lag_districts": 49,
-   "policy_lag_students": 211803,
+   "policy_lag_districts": 52,
+   "policy_lag_students": 246520,
    "conflict_districts": 0,
    "total_students": 1566620,
    "universe_students": 1699096,
-   "covered_share": 0.4899
+   "covered_share": 0.4462
   },
   "HI": {
    "law": "banned",
@@ -333,13 +337,13 @@
   "ID": {
    "law": "banned",
    "districts": {
-    "silent": 11,
-    "allows": 1,
+    "silent": 10,
+    "unknown": 2,
     "bans": 1
    },
    "students": {
-    "silent": 30937,
-    "allows": 1079,
+    "silent": 24945,
+    "unknown": 7071,
     "bans": 12923
    },
    "enrollment_unknown_districts": 0,
@@ -351,7 +355,7 @@
    "unrecorded": 0,
    "policy_lag_districts": 0,
    "policy_lag_students": 0,
-   "conflict_districts": 1,
+   "conflict_districts": 0,
    "total_students": 44939,
    "universe_students": 314016,
    "covered_share": 1.0
@@ -377,102 +381,100 @@
   "IN": {
    "law": "legal",
    "districts": {
-    "bans": 144,
-    "allows": 46,
-    "silent": 36,
+    "bans": 148,
+    "allows": 47,
+    "silent": 31,
     "unknown": 2,
     "consent_required": 1
    },
    "students": {
-    "bans": 546252,
-    "allows": 83964,
-    "silent": 169789,
+    "bans": 554945,
+    "allows": 86850,
+    "silent": 158210,
     "unknown": 0,
     "consent_required": 4943
    },
    "enrollment_unknown_districts": 5,
-   "covered": 546252,
+   "covered": 554945,
    "covered_by_state_law": 0,
-   "covered_by_district_ban": 546252,
-   "exposed": 88907,
-   "unmapped": 169789,
+   "covered_by_district_ban": 554945,
+   "exposed": 91793,
+   "unmapped": 158210,
    "unrecorded": 199163,
-   "policy_lag_districts": 47,
-   "policy_lag_students": 88907,
+   "policy_lag_districts": 48,
+   "policy_lag_students": 91793,
    "conflict_districts": 0,
    "total_students": 804948,
    "universe_students": 1004111,
-   "covered_share": 0.544
+   "covered_share": 0.5527
   },
   "KS": {
    "law": "legal",
    "districts": {
-    "bans": 149,
-    "silent": 61,
-    "allows": 11,
-    "unknown": 3,
-    "consent_required": 1
+    "bans": 157,
+    "silent": 43,
+    "allows": 6,
+    "unknown": 19
    },
    "students": {
-    "bans": 242246,
-    "silent": 134871,
-    "allows": 21213,
-    "unknown": 0,
-    "consent_required": 338
+    "bans": 260507,
+    "silent": 116593,
+    "allows": 6730,
+    "unknown": 14838
    },
    "enrollment_unknown_districts": 3,
-   "covered": 242246,
+   "covered": 260507,
    "covered_by_state_law": 0,
-   "covered_by_district_ban": 242246,
-   "exposed": 21551,
-   "unmapped": 134871,
+   "covered_by_district_ban": 260507,
+   "exposed": 6730,
+   "unmapped": 131431,
    "unrecorded": 60713,
-   "policy_lag_districts": 12,
-   "policy_lag_students": 21551,
+   "policy_lag_districts": 6,
+   "policy_lag_students": 6730,
    "conflict_districts": 0,
    "total_students": 398668,
    "universe_students": 459381,
-   "covered_share": 0.5273
+   "covered_share": 0.5671
   },
   "KY": {
    "law": "partial",
    "districts": {
-    "bans": 157,
-    "silent": 4,
-    "allows": 5,
-    "consent_required": 1
+    "bans": 160,
+    "allows": 3,
+    "silent": 3,
+    "unknown": 1
    },
    "students": {
-    "bans": 620761,
-    "silent": 7285,
-    "allows": 12126,
-    "consent_required": 1961
+    "bans": 628113,
+    "allows": 5939,
+    "silent": 6290,
+    "unknown": 1791
    },
    "enrollment_unknown_districts": 0,
-   "covered": 620761,
+   "covered": 628113,
    "covered_by_state_law": 0,
-   "covered_by_district_ban": 620761,
-   "exposed": 14087,
-   "unmapped": 7285,
+   "covered_by_district_ban": 628113,
+   "exposed": 5939,
+   "unmapped": 8081,
    "unrecorded": 4851,
-   "policy_lag_districts": 6,
-   "policy_lag_students": 14087,
+   "policy_lag_districts": 3,
+   "policy_lag_students": 5939,
    "conflict_districts": 0,
    "total_students": 642133,
    "universe_students": 646984,
-   "covered_share": 0.9595
+   "covered_share": 0.9708
   },
   "LA": {
    "law": "legal",
    "districts": {
-    "allows": 13,
-    "silent": 26,
+    "allows": 16,
+    "silent": 23,
     "consent_required": 7,
     "bans": 11
    },
    "students": {
-    "allows": 87989,
-    "silent": 183281,
+    "allows": 107449,
+    "silent": 163821,
     "consent_required": 33663,
     "bans": 229027
    },
@@ -480,11 +482,11 @@
    "covered": 229027,
    "covered_by_state_law": 0,
    "covered_by_district_ban": 229027,
-   "exposed": 121652,
-   "unmapped": 183281,
+   "exposed": 141112,
+   "unmapped": 163821,
    "unrecorded": 106378,
-   "policy_lag_districts": 14,
-   "policy_lag_students": 78881,
+   "policy_lag_districts": 16,
+   "policy_lag_students": 98341,
    "conflict_districts": 0,
    "total_students": 533960,
    "universe_students": 640338,
@@ -593,62 +595,62 @@
   "MO": {
    "law": "legal",
    "districts": {
-    "bans": 126,
-    "allows": 46,
-    "silent": 68,
-    "consent_required": 84,
-    "unknown": 1
+    "bans": 146,
+    "allows": 48,
+    "consent_required": 89,
+    "silent": 37,
+    "unknown": 5
    },
    "students": {
-    "bans": 333145,
-    "allows": 33295,
-    "silent": 181652,
-    "consent_required": 62518,
-    "unknown": 0
+    "bans": 389997,
+    "allows": 33404,
+    "consent_required": 68236,
+    "silent": 106337,
+    "unknown": 12636
    },
    "enrollment_unknown_districts": 4,
-   "covered": 333145,
+   "covered": 389997,
    "covered_by_state_law": 0,
-   "covered_by_district_ban": 333145,
-   "exposed": 95813,
-   "unmapped": 181652,
+   "covered_by_district_ban": 389997,
+   "exposed": 101640,
+   "unmapped": 118973,
    "unrecorded": 258531,
-   "policy_lag_districts": 71,
-   "policy_lag_students": 53829,
+   "policy_lag_districts": 82,
+   "policy_lag_students": 62837,
    "conflict_districts": 0,
    "total_students": 610610,
    "universe_students": 869141,
-   "covered_share": 0.3833
+   "covered_share": 0.4487
   },
   "MS": {
    "law": "legal",
    "districts": {
-    "allows": 98,
-    "unknown": 16,
+    "allows": 97,
+    "unknown": 18,
     "consent_required": 6,
     "silent": 8,
-    "bans": 20
+    "bans": 19
    },
    "students": {
-    "allows": 273674,
-    "unknown": 0,
+    "allows": 272896,
+    "unknown": 4694,
     "consent_required": 17604,
     "silent": 29302,
-    "bans": 82937
+    "bans": 79021
    },
    "enrollment_unknown_districts": 21,
-   "covered": 82937,
+   "covered": 79021,
    "covered_by_state_law": 0,
-   "covered_by_district_ban": 82937,
-   "exposed": 291278,
-   "unmapped": 29302,
+   "covered_by_district_ban": 79021,
+   "exposed": 290500,
+   "unmapped": 33996,
    "unrecorded": 22533,
    "policy_lag_districts": 28,
    "policy_lag_students": 76882,
    "conflict_districts": 0,
    "total_students": 403517,
    "universe_students": 426050,
-   "covered_share": 0.1947
+   "covered_share": 0.1855
   },
   "MT": {
    "law": "banned",
@@ -671,30 +673,30 @@
   "NC": {
    "law": "partial",
    "districts": {
-    "silent": 13,
+    "silent": 12,
     "bans": 94,
     "allows": 2,
-    "unknown": 2
+    "unknown": 3
    },
    "students": {
-    "silent": 221196,
-    "bans": 1049904,
+    "silent": 219432,
+    "bans": 1042738,
     "allows": 18749,
-    "unknown": 0
+    "unknown": 8930
    },
    "enrollment_unknown_districts": 2,
-   "covered": 1049904,
+   "covered": 1042738,
    "covered_by_state_law": 0,
-   "covered_by_district_ban": 1049904,
+   "covered_by_district_ban": 1042738,
    "exposed": 18749,
-   "unmapped": 221196,
+   "unmapped": 228362,
    "unrecorded": 225476,
    "policy_lag_districts": 2,
    "policy_lag_students": 18749,
    "conflict_districts": 0,
    "total_students": 1289849,
    "universe_students": 1515325,
-   "covered_share": 0.6929
+   "covered_share": 0.6881
   },
   "ND": {
    "law": "banned",
@@ -735,14 +737,14 @@
   "NH": {
    "law": "banned",
    "districts": {
-    "silent": 68,
-    "allows": 2,
-    "bans": 4
+    "unknown": 18,
+    "silent": 55,
+    "bans": 1
    },
    "students": {
-    "silent": 96874,
-    "allows": 910,
-    "bans": 4108
+    "unknown": 9885,
+    "silent": 91507,
+    "bans": 500
    },
    "enrollment_unknown_districts": 6,
    "covered": 160780,
@@ -753,7 +755,7 @@
    "unrecorded": 0,
    "policy_lag_districts": 0,
    "policy_lag_students": 0,
-   "conflict_districts": 2,
+   "conflict_districts": 0,
    "total_students": 101892,
    "universe_students": 160780,
    "covered_share": 1.0
@@ -863,32 +865,32 @@
   "OK": {
    "law": "legal",
    "districts": {
-    "allows": 163,
-    "bans": 48,
-    "consent_required": 74,
-    "silent": 117,
-    "unknown": 1
+    "unknown": 42,
+    "allows": 165,
+    "consent_required": 83,
+    "silent": 82,
+    "bans": 31
    },
    "students": {
-    "allows": 94058,
-    "bans": 181514,
-    "consent_required": 63676,
-    "silent": 197246,
-    "unknown": 283
+    "unknown": 63054,
+    "allows": 96145,
+    "consent_required": 52271,
+    "silent": 145610,
+    "bans": 179697
    },
    "enrollment_unknown_districts": 2,
-   "covered": 181514,
+   "covered": 179697,
    "covered_by_state_law": 0,
-   "covered_by_district_ban": 181514,
-   "exposed": 157734,
-   "unmapped": 197529,
+   "covered_by_district_ban": 179697,
+   "exposed": 148416,
+   "unmapped": 208664,
    "unrecorded": 129837,
-   "policy_lag_districts": 141,
-   "policy_lag_students": 88839,
+   "policy_lag_districts": 168,
+   "policy_lag_students": 104918,
    "conflict_districts": 0,
    "total_students": 536777,
    "universe_students": 666614,
-   "covered_share": 0.2723
+   "covered_share": 0.2696
   },
   "OR": {
    "law": "banned",
@@ -947,30 +949,28 @@
   "SC": {
    "law": "legal",
    "districts": {
-    "bans": 1,
-    "silent": 11,
-    "unknown": 7,
-    "allows": 2
+    "unknown": 10,
+    "silent": 10,
+    "allows": 1
    },
    "students": {
-    "bans": 10564,
-    "silent": 110232,
-    "unknown": 0,
+    "unknown": 25714,
+    "silent": 95082,
     "allows": 10099
    },
    "enrollment_unknown_districts": 8,
-   "covered": 10564,
+   "covered": 0,
    "covered_by_state_law": 0,
-   "covered_by_district_ban": 10564,
+   "covered_by_district_ban": 0,
    "exposed": 10099,
-   "unmapped": 110232,
+   "unmapped": 120796,
    "unrecorded": 592399,
    "policy_lag_districts": 1,
-   "policy_lag_students": 0,
+   "policy_lag_students": 10099,
    "conflict_districts": 0,
    "total_students": 130895,
    "universe_students": 723294,
-   "covered_share": 0.0146
+   "covered_share": 0.0
   },
   "SD": {
    "law": "banned",
@@ -993,58 +993,60 @@
   "TN": {
    "law": "legal",
    "districts": {
-    "silent": 39,
-    "allows": 44,
-    "bans": 28,
-    "consent_required": 5
+    "silent": 30,
+    "unknown": 25,
+    "allows": 39,
+    "bans": 19,
+    "consent_required": 3
    },
    "students": {
-    "silent": 289030,
-    "allows": 191835,
-    "bans": 483631,
-    "consent_required": 20755
+    "silent": 257915,
+    "unknown": 140672,
+    "allows": 117696,
+    "bans": 457338,
+    "consent_required": 11630
    },
    "enrollment_unknown_districts": 0,
-   "covered": 483631,
+   "covered": 457338,
    "covered_by_state_law": 0,
-   "covered_by_district_ban": 483631,
-   "exposed": 212590,
-   "unmapped": 289030,
+   "covered_by_district_ban": 457338,
+   "exposed": 129326,
+   "unmapped": 398587,
    "unrecorded": 0,
-   "policy_lag_districts": 15,
-   "policy_lag_students": 67108,
+   "policy_lag_districts": 12,
+   "policy_lag_students": 37758,
    "conflict_districts": 0,
    "total_students": 985251,
    "universe_students": 960916,
-   "covered_share": 0.4909
+   "covered_share": 0.4642
   },
   "TX": {
    "law": "legal",
    "districts": {
     "allows": 735,
-    "bans": 300,
+    "bans": 299,
     "consent_required": 4,
-    "unknown": 5
+    "unknown": 6
    },
    "students": {
     "allows": 969616,
-    "bans": 3343155,
+    "bans": 3342852,
     "consent_required": 16068,
-    "unknown": 0
+    "unknown": 303
    },
    "enrollment_unknown_districts": 95,
-   "covered": 3343155,
+   "covered": 3342852,
    "covered_by_state_law": 0,
-   "covered_by_district_ban": 3343155,
+   "covered_by_district_ban": 3342852,
    "exposed": 985684,
-   "unmapped": 0,
+   "unmapped": 303,
    "unrecorded": 958867,
-   "policy_lag_districts": 396,
-   "policy_lag_students": 662187,
+   "policy_lag_districts": 391,
+   "policy_lag_students": 660510,
    "conflict_districts": 0,
    "total_students": 4328839,
    "universe_students": 5287706,
-   "covered_share": 0.6323
+   "covered_share": 0.6322
   },
   "UT": {
    "law": "banned",
@@ -1166,23 +1168,25 @@
    "law": "legal",
    "districts": {
     "bans": 4,
-    "silent": 14,
-    "unknown": 3
+    "silent": 13,
+    "unknown": 3,
+    "allows": 1
    },
    "students": {
     "bans": 7968,
-    "silent": 32584,
-    "unknown": 0
+    "silent": 32257,
+    "unknown": 0,
+    "allows": 327
    },
    "enrollment_unknown_districts": 3,
    "covered": 7968,
    "covered_by_state_law": 0,
    "covered_by_district_ban": 7968,
-   "exposed": 0,
-   "unmapped": 32584,
+   "exposed": 327,
+   "unmapped": 32257,
    "unrecorded": 49866,
-   "policy_lag_districts": 0,
-   "policy_lag_students": 0,
+   "policy_lag_districts": 1,
+   "policy_lag_students": 327,
    "conflict_districts": 0,
    "total_students": 40552,
    "universe_students": 90418,
@@ -1194,17 +1198,17 @@
   "GA",
   "AL",
   "MS",
-  "TN",
   "AR",
   "OK",
   "LA",
+  "TN",
   "MO",
   "IN",
   "FL",
-  "KS",
   "NC",
-  "KY",
   "SC",
+  "KS",
+  "KY",
   "AZ",
   "WY"
  ]
