@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.earthpilot.escp-deep-read</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/zsh</string><string>-lc</string><string>ESCP_SLICE=unfiled ESCP_NIGHTLY_SLICE=24 $HOME/end-school-corporal-punishment/tools/nightly/run.sh</string></array>
+  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>13</integer><key>Minute</key><integer>30</integer></dict>
+  <key>StandardOutPath</key><string>/tmp/escp-deep-read.out</string>
+  <key>StandardErrorPath</key><string>/tmp/escp-deep-read.err</string>
+</dict>
+</plist>

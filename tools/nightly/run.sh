@@ -14,7 +14,11 @@ export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 cd "$(dirname "$0")/../.." || exit 1
 REPO="$PWD"
 DAY=$(date +%Y-%m-%d)
-LOG="$REPO/out/nightly/$DAY"
+# ESCP_SLICE=unfiled reads what districts emailed us instead of the worklist: the documents the
+# outreach engine tried three times and could not put on the record (portals that render in a
+# browser, Word files, scans). Same scan, same verification gate, same merge. Its own log folder.
+MODE=${ESCP_SLICE:-worklist}
+LOG="$REPO/out/$([ "$MODE" = unfiled ] && echo deep-read || echo nightly)/$DAY"
 mkdir -p "$LOG"
 exec > >(tee -a "$LOG/run.log") 2>&1
 echo "=== $(date -u +%FT%TZ) nightly start"
@@ -24,6 +28,26 @@ SLICE=${ESCP_NIGHTLY_SLICE:-120}    # districts per night. 120 is roughly 200 ag
                                     # nights instead of eleven.
 
 # 1. Take the next slice. Skips ban-state filings, which are a reporting question and not a policy read.
+if [ "$MODE" = unfiled ]; then
+node - "$SLICE" <<'JS' > "$LOG/slice.json" || { echo "slice failed"; exit 1; }
+const fs = require("node:fs");
+const n = Number(process.argv[2] ?? 60);
+const reqs = JSON.parse(fs.readFileSync("data/outreach/requests.json", "utf8"));
+const rows = (Array.isArray(reqs) ? reqs : reqs.requests).filter(r => r.unfiled_since && r.nces_id && (r.refile_tries || 0) >= 3 && (r.deep_read_tries || 0) < 2
+  && (!r.deep_read_at || (Date.now() - Date.parse(r.deep_read_at)) / 864e5 >= 7));
+const RAW = "https://raw.githubusercontent.com/AnthonyDavidAdams/end-school-corporal-punishment/main/";
+const byState = {};
+for (const r of rows.slice(0, n)) {
+  const sent = [];
+  for (const e of r.replies || []) for (const u of e.unfiled || []) if (!sent.includes(u.what)) sent.push(u.what);
+  const files = fs.existsSync(`data/policies/inbound/${r.state}`) ? fs.readdirSync(`data/policies/inbound/${r.state}`).filter(f => f.startsWith(r.nces_id + "-") && !f.endsWith(".txt")).map(f => RAW + `data/policies/inbound/${r.state}/` + encodeURIComponent(f)) : [];
+  (byState[r.state] ||= []).push({ state: r.state, nces_id: r.nces_id, name: r.name, students: 0,
+    read: "The district answered our records request and sent us the material below. Our plain reader could not get the rule out of it (a policy portal that only renders in a browser, a Word file, a scan). Start there: open what they sent, find the board's corporal punishment policy, and cite it. A file the district emailed us is already public in our repository at the raw.githubusercontent.com address given; cite that address as the source.",
+    district_sent_us: sent, files_in_our_repository: files });
+}
+process.stdout.write(JSON.stringify(Object.entries(byState).map(([state, districts]) => ({ state, districts }))));
+JS
+else
 node - "$SLICE" <<'JS' > "$LOG/slice.json" || { echo "slice failed"; exit 1; }
 const fs = require("node:fs");
 const n = Number(process.argv[2] ?? 60);
@@ -33,6 +57,7 @@ const byState = {};
 for (const d of open) (byState[d.state] ||= []).push(d);
 process.stdout.write(JSON.stringify(Object.entries(byState).map(([state, districts]) => ({ state, districts }))));
 JS
+fi
 COUNT=$(node -e 'const s=require(process.argv[1]);console.log(s.reduce((a,x)=>a+x.districts.length,0))' "$LOG/slice.json")
 echo "slice: $COUNT districts"
 [ "$COUNT" -gt 0 ] || { echo "worklist empty, nothing to do"; exit 0; }
@@ -45,6 +70,21 @@ echo "slice: $COUNT districts"
 # outside it and the scan agents are told to open it first.
 claude -p "Run the workflow at $REPO/tools/night-run.workflow.js with the districts in $LOG/slice.json as its args: read that file and pass its parsed contents as the args value. The scanning contract the agents must follow is at $REPO/tools/night-run.brief.md. When the workflow finishes, write its findings array as JSON to $LOG/found.json and nothing else. Do not merge, do not edit the record, do not commit, do not deploy." \
   --permission-mode bypassPermissions > "$LOG/scan.log" 2>&1
+if [ "$MODE" = unfiled ]; then
+  # Counted whether or not anything was found: twice at most, a week apart, then it stays on
+  # `run.py unfiled` for a person.
+  python3 - "$LOG/slice.json" <<'PY'
+import sys, json, fcntl, datetime
+sys.path.insert(0, "tools/outreach"); import run
+ids = {d["nces_id"] for s in json.load(open(sys.argv[1])) for d in s["districts"]}
+with open("data/outreach/requests.json.lock", "w") as lk:
+    fcntl.flock(lk, fcntl.LOCK_EX); reqs = run.load()
+    for r in reqs:
+        if r.get("unfiled_since") and r.get("nces_id") in ids:
+            r["deep_read_at"] = datetime.date.today().isoformat(); r["deep_read_tries"] = (r.get("deep_read_tries") or 0) + 1
+    run.save(reqs)
+PY
+fi
 [ -s "$LOG/found.json" ] || { echo "no findings written; see scan.log"; exit 1; }
 echo "scanned: $(node -e 'console.log(require(process.argv[1]).length)' "$LOG/found.json") findings"
 
