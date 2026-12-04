@@ -6,7 +6,7 @@
    "title": "Find a district's published contact",
    "priority": 1,
    "unit": "districts in the record with no published email, so nothing can be sent to them",
-   "scopes": 22,
+   "scopes": 25,
    "count": 2064
   },
   {
@@ -15,15 +15,15 @@
    "priority": 1,
    "unit": "districts whose handbook was read and says nothing, or that nobody could read: the board policy manual's own sentence is wanted",
    "scopes": null,
-   "count": 625
+   "count": 624
   },
   {
    "id": "district-policy-scan",
    "title": "District policy scan",
    "priority": 1,
    "unit": "districts that reported striking a student and whose policy nobody has read",
-   "scopes": 58,
-   "count": 468,
+   "scopes": 56,
+   "count": 467,
    "where": "/kids/worklist/"
   },
   {
@@ -56,7 +56,7 @@
    "title": "Recover a source the server cannot read",
    "priority": 2,
    "unit": "districts left unknown after a real search, most of them behind a vendor wall",
-   "scopes": 832,
+   "scopes": 877,
    "count": 194
   },
   {
