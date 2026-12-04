@@ -1295,13 +1295,13 @@ districts:
   - name: Lexington
     county: Henderson
     nces_id: "4702460"
-    status: unknown
-    source: null
-    quote: null
-    policy_code: null
+    status: allows
+    source: https://raw.githubusercontent.com/AnthonyDavidAdams/end-school-corporal-punishment/main/data/policies/inbound/TN/4702460-6314.docx
+    quote: "Any principal, assistant principal, or any teacher with the approval of the principal may use corporal punishment in a reasonable manner against a student for good cause in order to maintain discipline and order within the public schools in accordance with the following guidelines:"
+    policy_code: "6.314"
     crdc_students_latest: null
-    last_verified: null
-    notes: "2026-11-10 review: the document on file belonged to a same-named district in MO; reset pending a re-read."
+    last_verified: 2026-12-04
+    notes: 'Lexington City Board of Education 6.314, district-sent docx (50241 bytes); source_text from textutil. "Issued Date: 08/15/23", rescinds 6.314 issued 09/18/18. Written parental permission is required only for students with disabilities.'
     county_source: nces_edge_geocode_2023_24
   - name: Lincoln County
     county: Lincoln
@@ -2118,12 +2118,12 @@ districts:
   - name: Trousdale County
     county: Trousdale
     nces_id: "4704170"
-    status: silent
-    source: https://resources.finalsite.net/images/v1655213148/tcschoolsorg/at9l2orecewwlmqa18dw/tcesstudenthandbook-22.pdf
-    quote: null
-    policy_code: null
+    status: consent_required
+    source: https://tsbanet.sharepoint.com/:w:/g/IQC6dv4qxJDBS7063oZBE62rAeaOYko1P6CcZoXqYxKl0xQ?download=1
+    quote: Corporal punishment shall be administered only when the school has received prior written parental permission.
+    policy_code: "6.314"
     crdc_students_latest: null
-    last_verified: 2026-09-26
+    last_verified: 2026-12-04
     method: searched_document
     parent_control: unknown
     documents:
@@ -2133,7 +2133,7 @@ districts:
         quote: null
         retrieved: 2026-09-26
         by: Mothership (search + read)
-    notes: 1 document found by searching for the district's handbook, code of conduct and board policy and read in full on 2026-09-26; none mentions corporal punishment. State law permits the practice where a district has not prohibited it, so with no written rule it runs on custom; the board policy manual was not located by search or vendor lookup. Identity is name and state matched against the federal LEA directory.
+    notes: 'Trousdale County Board of Education policy 6.314, linked from the TSBA-hosted policy manual (tsba.net/trousdale-county-board-of-education-policy-manual/). Download resolves to tsbanet.sharepoint.com/Policy2/Policy/Trousdale%20County/6%20Students/6314.docx: 49446 bytes, application/vnd.openxmlformats-officedocument.wordprocessingml.document; source_text from textutil. "Issued Date: 06/15/23", rescinds 6.314 issued 06/21/18. Board leaves use to the Director of Schools; if used, prior written parental permission is required for every student (opt-in).'
     county_source: nces_edge_geocode_2023_24
   - name: Tullahoma
     county: Coffee

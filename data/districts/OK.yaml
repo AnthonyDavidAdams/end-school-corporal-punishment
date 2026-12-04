@@ -1790,12 +1790,12 @@ districts:
   - name: Cimarron
     county: Garfield
     nces_id: "4007710"
-    status: silent
-    source: https://www.cimarron.k12.ok.us/documents/important-documents/547269
-    quote: null
-    policy_code: null
+    status: consent_required
+    source: https://raw.githubusercontent.com/AnthonyDavidAdams/end-school-corporal-punishment/main/data/policies/inbound/OK/4007710-link-c9414d.pdf
+    quote: Under no circumstances will the administration administer corporal punishment to a student where written consent was not provided.
+    policy_code: FOB
     crdc_students_latest: null
-    last_verified: 2026-09-26
+    last_verified: 2026-12-04
     method: searched_document
     parent_control: unknown
     documents:
@@ -1805,7 +1805,7 @@ districts:
         quote: null
         retrieved: 2026-09-26
         by: Mothership (search + read)
-    notes: 1 document found by searching for the district's handbook, code of conduct and board policy and read in full on 2026-09-26; none mentions corporal punishment. State law permits the practice where a district has not prohibited it, so with no written rule it runs on custom; the board policy manual was not located by search or vendor lookup. Identity is name and state matched against the federal LEA directory.
+    notes: 'Scanned board policy manual (97 pp, 2731204 bytes, application/pdf, no text layer); FOB Corporal Punishment is on PDF page 88, source_text transcribed from the page image. Printed "Adoption Date September 11, 2023; Revision Date(s): 8/3/92, 11/24/03, 6/9/06, 6/15/17, 3/29/2023". The copy is redlined: the old opt-out language is struck and the opt-in language underlined. The policy also retains: "If a parent or legal guardian has requested that corporal punishment not be administered to the student, alternative discipline will be considered and may include suspension from school." The thrillshare F-2 document (6-10-25, 60 pp) had no corporal hits.'
     county_source: nces_edge_geocode_2023_24
   - name: Claremore
     county: Rogers
@@ -6641,15 +6641,15 @@ districts:
   - name: POTEAU
     county: Le Flore
     nces_id: "4024870"
-    status: silent
-    source: https://www.poteau.k12.ok.us/board-policies-home
-    quote: null
-    policy_code: null
+    status: consent_required
+    source: https://files.smartsites.parentsquare.com/7307/fob.pdf
+    quote: Under no circumstances will the administration administer corporal punishment to a student where written consent was not provided.
+    policy_code: FOB
     crdc_students_latest: null
-    last_verified: 2026-09-25
+    last_verified: 2026-12-04
     method: searched_document
     parent_control: unknown
-    notes: Handbook or code of conduct read in full on 2026-09-25; it does not mention corporal punishment. The board policy manual was not located after search, crawl and vendor lookup. The district reported 5 students struck in 2023-24 (CRDC). State law permits the practice where a district has not prohibited it, so with no written rule it runs on custom. A records request for the board policy is the next step.
+    notes: 'Board policy FOB Corporal Punishment, printed "Adoption Date: June 9, 2025". Fetched with curl: 105793 bytes, application/pdf. Per-policy PDF linked from the district policy TOC PDF. Opt-in: written consent required. The district email also named FOB-R, FOB-E1 (consent form, fob-e1.pdf), FOB-E2. Adopted after the 2023-24 reporting year.'
     county_source: nces_edge_geocode_2023_24
     contact:
       district_email: kempenichs@poteau.k12.ok.us
@@ -9143,12 +9143,12 @@ districts:
   - name: Wilburton
     county: Latimer
     nces_id: "4032790"
-    status: silent
-    source: https://wilburtondiggers.org/wps-handbook/
-    quote: null
+    status: allows
+    source: https://drive.google.com/uc?export=download&id=1IhkBAKA4Ru0LlHKNerhMmYJH_RTjmOuA
+    quote: "Level One: Conference. contract. lunch detention. in school placement, conference with parents/teacher, corporal punishment, reports. writing sentences, etc."
     policy_code: null
     crdc_students_latest: null
-    last_verified: 2026-09-26
+    last_verified: 2026-12-04
     method: searched_document
     parent_control: unknown
     documents:
@@ -9158,7 +9158,7 @@ districts:
         quote: null
         retrieved: 2026-09-26
         by: Mothership (search + read)
-    notes: 1 document found by searching for the district's handbook, code of conduct and board policy and read in full on 2026-09-26; none mentions corporal punishment. State law permits the practice where a district has not prohibited it, so with no written rule it runs on custom; the board policy manual was not located by search or vendor lookup. Identity is name and state matched against the federal LEA directory.
+    notes: "HANDBOOK ONLY: 2021-2022 Elementary Handbook, page 17, lists corporal punishment among Level One consequences. No board policy found. HS/MS handbook (Drive 1Ir_XiT1s7ZocuUt8pxCXgCWA-bj5B2kM) has no hits; ec7082 is the state SPED manual. Handbook is from 2021-22; current status not confirmed."
     county_source: nces_edge_geocode_2023_24
   - name: Wilson School District
     county: Carter

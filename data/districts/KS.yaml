@@ -176,12 +176,12 @@ districts:
   - name: Attica
     county: Harper
     nces_id: "2003570"
-    status: silent
-    source: https://www.usd511.net/vimages/shared/vnews/stories/560962e0e566f/Student%20Handbook.pdf
-    quote: null
-    policy_code: null
+    status: bans
+    source: https://raw.githubusercontent.com/AnthonyDavidAdams/end-school-corporal-punishment/main/data/policies/inbound/KS/2003570-JDA.pdf
+    quote: Corporal punishment shall not be permitted in the school district.
+    policy_code: JDA
     crdc_students_latest: null
-    last_verified: 2026-09-26
+    last_verified: 2026-12-04
     method: searched_document
     parent_control: unknown
     documents:
@@ -191,7 +191,7 @@ districts:
         quote: null
         retrieved: 2026-09-26
         by: Mothership (search + read)
-    notes: 1 document found by searching for the district's handbook, code of conduct and board policy and read in full on 2026-09-26; none mentions corporal punishment. State law permits the practice where a district has not prohibited it, so with no written rule it runs on custom; the board policy manual was not located by search or vendor lookup. Identity is name and state matched against the federal LEA directory.
+    notes: 'District-sent scan (1 page, 171078 bytes, application/pdf, no text layer); source_text transcribed from the image. Printed "Approved: 2/14/01" and "KASB Recommendation–7/96; 4/07"; stamped "APPROVED JAN 15 2025 Board of Education USD 511". The ban predates 2023-24, so the reported 2023-24 strikes conflict with this policy; worth a follow-up.'
     county_source: nces_edge_geocode_2023_24
   - name: Auburn-Washburn
     county: Shawnee
