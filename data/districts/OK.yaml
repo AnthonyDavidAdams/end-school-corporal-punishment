@@ -1402,12 +1402,12 @@ districts:
   - name: Byng
     county: Pontotoc
     nces_id: "4006060"
-    status: silent
-    source: https://s3.amazonaws.com/scschoolfiles/971/bynghsstudenthandbook17_18.pdf
+    status: unknown
+    source: null
     quote: null
     policy_code: null
-    crdc_students_latest: null
-    last_verified: 2026-09-26
+    crdc_students_latest: 0
+    last_verified: 2026-12-10
     method: searched_document
     parent_control: unknown
     documents:
@@ -1417,14 +1417,12 @@ districts:
         quote: null
         retrieved: 2026-09-26
         by: Mothership (search + read)
-    notes: 1 document found by searching for the district's handbook, code of conduct and board policy and read in full on 2026-09-26; none mentions corporal punishment. State law permits the practice where a district has not prohibited it, so with no written rule it runs on custom; the board policy manual was not located by search or vendor lookup. Identity is name and state matched against the federal LEA directory.
+    notes: "Opened the district's own file (Byng Policy FO.pdf, 159,916 bytes, application/pdf, raw.githubusercontent.com/AnthonyDavidAdams/end-school-corporal-punishment/main/data/policies/inbound/OK/4006060-Byng_Policy_FO.pdf) and the June 2025 print (4006060-FO_June_25_update.pdf, 1,546,173 bytes, application/pdf). FO 'Student Discipline' (Adoption 1/11/99; Revisions 12/11/23, 6/24/25) does NOT contain the words corporal punishment, paddling or spanking anywhere (pdftotext over all 3 pages). Its only related text is 'The teacher in a public school has the same rights as a parent or guardian to control and discipline a child...', and its list of corrective alternatives has no physical punishment. That is not a quotable allow or ban, so nothing is claimed. Also grepped all 9 saved HTML pages in the repo (ParentSquare District Policies page, Assemble Meetings public view, board page): no hits. Byng's OSSBA policy manual is not in any machine-readable portal I could find: policies.assemblemeetings.com sopapi showsets byng/byngset/byngps all return 'no collections'; z2policy.ctspublish.com/ossba/browse/byng returns a 455-byte stub. Next contributor: ask Byng (or open its Assemble/OSSBA manual in a browser, Assemble org 364 at meeting.assemblemeetings.com/Public/Organization/364) for any separate corporal punishment policy and for the student handbook sections; the FO revision of 12/11/23 and 6/24/25 may be worth comparing against an earlier FO to see whether corporal punishment language was removed."
     county_source: nces_edge_geocode_2023_24
     contact:
-      phone: (580)310-6751
-      mailing_address: 214 Stokes Drive, Ada, OK 74820
-      website: http://www.byngschools.com
-      as_of: 2023-24
-      source: https://nces.ed.gov/ccd/Data/zip/ccd_lea_029_2324_w_1a_073124.zip
+      mailing_address: 214 Stokes Drive, Ada, OK 74820 (as shown on byngschools.com district page map link)
+      contact_page: https://www.byngschools.com/79306_2
+      as_of: 2026-12-10
   - name: CACHE
     county: Comanche
     nces_id: "4006120"
@@ -2160,12 +2158,12 @@ districts:
   - name: Claremore
     county: Rogers
     nces_id: "4007740"
-    status: silent
-    source: https://www.claremore.k12.ok.us/page/student-policies-and-handbooks
+    status: unknown
+    source: null
     quote: null
     policy_code: null
-    crdc_students_latest: null
-    last_verified: 2026-09-26
+    crdc_students_latest: 0
+    last_verified: 2026-12-10
     method: searched_document
     parent_control: unknown
     documents:
@@ -2193,14 +2191,11 @@ districts:
         quote: null
         retrieved: 2026-09-26
         by: Mothership (search + read)
-    notes: 4 documents found by searching for the district's handbook, code of conduct and board policy and read in full on 2026-09-26; none mentions corporal punishment. State law permits the practice where a district has not prohibited it, so with no written rule it runs on custom; the board policy manual was not located by search or vendor lookup. Identity is name and state matched against the federal LEA directory.
+    notes: "The two pages the district pointed to (claremore.k12.ok.us/page/school-board-policies and /page/student-policies-and-handbooks) are Apptegy pages; the board policies page fetches as a 3,038-byte stub and the repository's 9 saved copies are all that 3,038-byte stub. Via the r.jina.ai text proxy the board-policies page lists no policy manual link at all (only meeting dates, agendas, map, open records). Apptegy CMS section 63491 documents API lists only SampleBallot, OSDH, open records form, SB139. Current handbooks fetched through fetch_document and searched for corporal/paddl/spank with zero hits: CHS Student Handbook 2026-2027 (2,058,297 bytes, application/pdf, 44 pp), Elementary Handbook (1,164,856 bytes, 31 pp), Jr High Handbook 25-26 (1,432,060 bytes, 37 pp), Choices/Learning Center Handbook 25-26 (3,956,883 bytes, 16 pp). Elementary Student Handbook short link 5il.co/94nz did not fetch. Silence in a handbook is not evidence of a ban. Next contributor: Claremore's OSSBA policy manual (Assemble Meetings) was not located; showsets claremore/claremoreset do not exist. Ask the district or find its showset name and walk policies.assemblemeetings.com/sopapi/toc/getchildren/OSSBA/<showset>/... (method that worked for Guthrie)."
     county_source: nces_edge_geocode_2023_24
     contact:
-      phone: (918)923-4200
-      mailing_address: 102 W 10th St, Claremore, OK 74017
-      website: http://claremore.k12.ok.us
-      as_of: 2023-24
-      source: https://nces.ed.gov/ccd/Data/zip/ccd_lea_029_2324_w_1a_073124.zip
+      board_page: https://www.claremore.k12.ok.us/page/board-of-education
+      as_of: 2026-12-10
   - name: CLAYTON
     county: Pushmataha
     nces_id: "4007800"
@@ -3319,12 +3314,12 @@ districts:
   - name: El Reno
     county: Canadian
     nces_id: "4010650"
-    status: silent
-    source: https://raw.githubusercontent.com/AnthonyDavidAdams/end-school-corporal-punishment/main/data/policies/inbound/OK/4010650-email-96d5971c.txt
+    status: unknown
+    source: null
     quote: null
-    policy_code: null
-    crdc_students_latest: null
-    last_verified: 2026-10-27
+    policy_code: H-14-3
+    crdc_students_latest: 0
+    last_verified: 2026-12-10
     method: records_request
     parent_control: unknown
     documents:
@@ -3334,17 +3329,17 @@ districts:
         quote: null
         retrieved: 2026-09-26
         by: Mothership (search + read)
-    notes: "No written rule on corporal punishment in the documents read. The superintendent's office wrote by email on Tue, 27 Oct 2026: \"We do not have a policy on corporal punishment. We do have a discipline policy which does not include the use of corporal punishment.\" That is the district's word, not a board policy; the email is kept at data/policies/inbound/OK/4010650-email-96d5971c.txt. Identity is name and state matched against the federal LEA directory."
+    notes: "The district sent a Google Doc (docs.google.com/document/d/1BQWN4R_0NzLCMg59C_IntovMlVDHLJ0WTpHWT2RDzLY, fetched via /export?format=txt: 6,722 bytes, text/plain) which is Policy H-14-1 Student Discipline (Adoption 6/27/2011, Revision 2/10/2020). It does not itself state a corporal punishment rule; its only mention is a cross-reference line: 'CROSS-REFERENCE: Policy H-14-3, Corporal Punishment'. That shows El Reno has a separate H-14-3 Corporal Punishment policy, but I could not find its text, so no status is claimed. Searched: elrenops.org (Apptegy, section 36510; /page/board-policies is a 404; home page links board policies as individual Google Docs, e.g. H-13-1 at docs.google.com/document/d/16M4R5fhNnTVLvRRNkaq9D6dbxiY5kHBbv3X7PzJK3po), the 64 Apptegy documents, and the RLC and Etta Dale Jr High 2023-24 handbooks (415,907 and 710,143 bytes, application/pdf): zero hits for corporal/paddl/spank. Next contributor: find the Google Doc for H-14-3 (ask district for the link as they did for H-14-1, or find the board policy index) and read it; H-14-1 was revised 2/10/2020 so H-14-3 is likely of similar vintage."
     county_source: nces_edge_geocode_2023_24
     district_says: We do not have a policy on corporal punishment. We do have a discipline policy which does not include the use of corporal punishment.
     district_says_on: Tue, 27 Oct 2026
     district_says_source: https://raw.githubusercontent.com/AnthonyDavidAdams/end-school-corporal-punishment/main/data/policies/inbound/OK/4010650-email-96d5971c.txt
     contact:
-      phone: (405)262-1703
-      mailing_address: P O  Box 580, El Reno, OK 73036
-      website: http://www.elrenops.org
-      as_of: 2023-24
-      source: https://nces.ed.gov/ccd/Data/zip/ccd_lea_029_2324_w_1a_073124.zip
+      phone: 405-262-1703
+      mailing_address: 100 South Bickford, El Reno, OK 73036
+      board_page: https://www.elrenops.org/page/school-board
+      contact_page: https://www.elrenops.org
+      as_of: 2026-12-10
   - name: Elgin
     county: Comanche
     nces_id: "4010710"
@@ -4270,12 +4265,12 @@ districts:
   - name: Guthrie
     county: Logan
     nces_id: "4013560"
-    status: silent
-    source: https://policies.assemblemeetings.com/OSSBA/browse/guthrieset
+    status: unknown
+    source: null
     quote: null
     policy_code: null
-    crdc_students_latest: null
-    last_verified: 2026-11-11
+    crdc_students_latest: 0
+    last_verified: 2026-12-10
     method: records_request
     parent_control: unknown
     documents:
@@ -4297,14 +4292,12 @@ districts:
         quote: null
         retrieved: 2026-11-11
         by: sent by the district
-    notes: "Received from the district by email in answer to a public records request, 2026-10-10 and 2026-10-27: the district sent the link to its online board policy manual. All 602 documents in the manual were read on 2026-11-11, along with the six 2026-27 handbooks posted at https://www.guthrieps.net/handbooks-policies; none mentions corporal punishment, paddling or swats. State law permits the practice where a district has not prohibited it, so with no written rule it runs on custom. Until then this record rested on 2 documents found by search in September, none of which mentioned the practice. Identity is name and state matched against the federal LEA directory."
+    notes: "Read Guthrie's OSSBA manual directly through the Assemble Meetings API the portal itself uses (policies.assemblemeetings.com/sopapi/toc/getshowset/OSSBA/guthrieset, then toc/getchildren and document/getdocument; collection 'guthrie', Section F Students uses F-nn numbering, not FO). I fetched every leaf document in all sections and searched for corporal / paddl / spank: zero hits in the whole manual. F-41 'Student Behavior and Discipline' (code z20000405, revision dates 06-13-11, 11-11-13, 09-08-14, 10-14-19, 8-9-21) lists discipline measures without mentioning corporal punishment; F-29/F-30 Student Conduct and F-43 out-of-school actions likewise. The district's repo PDFs (Admin handbook, JH handbook 2026-27, elementary handbook, bus handbook, activity fund handbook) and 13 saved HTML pages also have zero hits. A manual that never mentions it is not a documented ban, so status is unknown; this is useful context (no written allow rule exists in the board manual as published). A scan reading of the walk could have skipped a document on fetch error. Next contributor: ask Guthrie whether the board has any written position, and check the student handbooks' discipline sections for physical-discipline language (not found by keyword)."
     county_source: nces_edge_geocode_2023_24
     contact:
-      phone: (405)282-8900
-      mailing_address: 802 East Vilas Avenue, Guthrie, OK 73044
-      website: http://www.guthrieps.net
-      as_of: 2023-24
-      source: https://nces.ed.gov/ccd/Data/zip/ccd_lea_029_2324_w_1a_073124.zip
+      mailing_address: 802 East Vilas, Guthrie, OK 73044 (as printed in the district's policy manual F-1A)
+      contact_page: https://www.guthrieps.net/handbooks-policies
+      as_of: 2026-12-10
   - name: Guymon
     county: Texas
     nces_id: "4013590"
@@ -5953,12 +5946,12 @@ districts:
   - name: Mannford
     county: Creek
     nces_id: "4018840"
-    status: silent
-    source: https://www.mannfordschool.com/high-school.html
-    quote: null
-    policy_code: null
+    status: allows
+    source: https://drive.google.com/uc?export=download&id=1u4FTsckZMLcj1N8aPrCOUHaCoqPplFma
+    quote: Corporal punishment will not be administered to any student identified with a disability in accordance with the federal Individuals with Disabilities Education Act (IDEA)
+    policy_code: "Section 10 - Students: STUDENT BEHAVIOR (no numeric code)"
     crdc_students_latest: null
-    last_verified: 2026-09-26
+    last_verified: 2026-12-10
     method: searched_document
     parent_control: unknown
     documents:
@@ -5968,14 +5961,14 @@ districts:
         quote: null
         retrieved: 2026-09-26
         by: Mothership (search + read)
-    notes: 1 document found by searching for the district's handbook, code of conduct and board policy and read in full on 2026-09-26; none mentions corporal punishment. State law permits the practice where a district has not prohibited it, so with no written rule it runs on custom; the board policy manual was not located by search or vendor lookup. Identity is name and state matched against the federal LEA directory.
+    notes: "WEAK ALLOWS - reviewer please judge. The district's own 'Students' section of the Mannford Public Schools Board of Education Policy Manual (114-page PDF, 898,657 bytes, application/octet-stream, one of the files in the board's Drive folder https://drive.google.com/drive/folders/1b161zeIPFMpYTqhXx_d_fkEnK3f4hzD7 that the district sent us) has the policy STUDENT BEHAVIOR; header prints 'Adopted: June 12, 2017; Revised: August 12, 2019; August 9, 2021; August 11, 2025'. Quote is at PDF page 30 (printed 'Section 10 - Page 29/30'), at the end of the list of Sample Disciplinary Options (detention, in-school placement, school service, out-of-school suspension). The ONLY corporal punishment sentence in the whole manual is this restriction for IDEA-identified students; the policy never lists corporal punishment as an option and never prohibits it for other students. So it is not a ban, and it presupposes but does not affirmatively authorize it for non-disabled students. Searched all 15 Drive docs (business, instruction, school property, employees, records, technology, special ed, board ops etc.) for corporal/spank/paddl: no other hit (one unrelated 'corporal hurt' in the assault/battery policy). The 2 handbook PDFs (elementary 3.2 MB, HS 566 KB) have no mention. Revised 2025-08-11 is after the 2023-24 collection and still not a ban. students_2023_24 input was 0 (not the count), so left null."
     county_source: nces_edge_geocode_2023_24
     contact:
-      phone: (918)865-4062
-      mailing_address: 136 Evans Avenue, Mannford, OK 74044
-      website: http://www.mannfordschool.com/
-      as_of: 2023-24
-      source: https://nces.ed.gov/ccd/Data/zip/ccd_lea_029_2324_w_1a_073124.zip
+      board_page: https://www.mannfordschool.com/school-board.html
+      contact_page: https://www.mannfordschool.com/contact.html
+    policy_adopted: "2017-06-12"
+    policy_revised: "2025-08-11"
+    policy_dates_from: notes
   - name: Maple
     county: Canadian
     nces_id: "4018900"
@@ -7315,12 +7308,12 @@ districts:
   - name: Owasso
     county: Tulsa
     nces_id: "4023280"
-    status: silent
-    source: https://www.owassops.org/board-of-education/default-policy-manual-details-page/~board/policy-manual/post/526-student-behavior-and-discipline-options
+    status: unknown
+    source: null
     quote: null
     policy_code: null
     crdc_students_latest: null
-    last_verified: 2026-09-26
+    last_verified: 2026-12-10
     method: searched_document
     parent_control: unknown
     documents:
@@ -7342,14 +7335,13 @@ districts:
         quote: null
         retrieved: 2026-09-26
         by: Mothership (search + read)
-    notes: 3 documents found by searching for the district's handbook, code of conduct and board policy and read in full on 2026-09-26; none mentions corporal punishment. State law permits the practice where a district has not prohibited it, so with no written rule it runs on custom; the board policy manual was not located by search or vendor lookup. Identity is name and state matched against the federal LEA directory.
+    notes: "Not readable to a conclusion. Opened policy 5.26 'Student Behavior and Discipline Options' (https://www.owassops.org/board-of-education/default-policy-manual-details-page/~board/policy-manual/post/526-student-behavior-and-discipline-options, 67,716 bytes text/html, amended Apr 2019, Nov 2016, Dec 2015, Oct 2014, Oct 2013): full discipline code and sample options (detention, in-school placement, school service, suspension) with NO mention of corporal punishment, paddling or physical force, neither allowing nor banning. Also 1.01 Assault and Battery, 1.04, 1.07, 1.89, 4.04 and the policy index pages in our repository: no corporal punishment hit. The policy manual index is JavaScript-paginated, so only a subset of policies is visible (I saw 1.xx and 5.01/5.26); a dedicated corporal punishment policy (probably in the 5.xx series, check 5.25-5.30) may exist but I could not list or guess it. The 2026-27 handbooks are on flipsnack (JS viewer, 6-7 KB shell to fetch_document) and https://www.owassops.org/fs/pages/5116 (policy manual) returns 403 to the server. Next contributor: open owassops.org/board-of-education/policy-manual in a browser, search the manual for 'corporal', and read the flipsnack High School and Elementary handbooks' discipline sections. Silence in 5.26 is not evidence of a ban. students_2023_24 input was 0."
     county_source: nces_edge_geocode_2023_24
     contact:
-      phone: (918)272-5367
-      mailing_address: 1501 North Ash Street, Owasso, OK 74055
-      website: http://www.owassops.org
-      as_of: 2023-24
-      source: https://nces.ed.gov/ccd/Data/zip/ccd_lea_029_2324_w_1a_073124.zip
+      phone: (918) 272-5367
+      mailing_address: 1501 N Ash Street, Owasso, OK 74055
+      board_page: https://www.owassops.org/board-of-education
+      contact_page: https://www.owassops.org/our-district/contact-us
   - name: PADEN
     county: Okfuskee
     nces_id: "4023340"
@@ -7697,8 +7689,10 @@ districts:
     source: null
     quote: null
     policy_code: null
-    last_verified: null
-    notes: "2026-11-11 audit: the document on file was not this district's (the document never says Oklahoma (it says Alabama 35 times)); reset pending a re-read."
+    last_verified: 2026-12-10
+    notes: "No corporal punishment policy found, allowing or banning. Opened the district's 'Searchable PDF of all Piedmont Schools Board Policies' (file name SearchableBoardPoliciesupdated91626.pdf, https://resources.finalsite.net/images/v1789566128/piedmontschoolsorg/b1bxrn3hawbdn06kkknd/SearchableBoardPoliciesupdated91626.pdf, 13,709,062 bytes, application/pdf, 411 pages, updated 9/16/26): zero hits for corporal, spank, paddl, physical punishment, physical force. Student discipline policies in it are FOD 'Suspension of Students' (adopted Apr 9, 2012), FODD 'Student Discipline - Out-of-School Actions' (adopted Apr 9, 2012; revised Dec 9, 2013, Aug 3, 2023) and a bullying/discipline policy that says 'consideration will be given to alternative methods of punishment', none of which mention corporal punishment. The 2026-27 Piedmont Schools Handbook (28.7 MB PDF, 59 pages) also has no mention. 12 board meeting agenda PDFs (Sept 2025-Jan 2026) mention no corporal punishment policy action. The compiled manual's silence is not a ban: the district reported striking students in 2023-24. Next contributor: ask the district whether FO/FOB corporal punishment policy was deleted or never existed; possibly it is a regulation not in the compiled manual."
+    contact:
+      board_page: https://www.piedmontschools.org/district/board-of-education
   - name: Pioneer
     county: Grady
     nces_id: "4024150"
@@ -8052,12 +8046,12 @@ districts:
   - name: Purcell
     county: McClain
     nces_id: "4025230"
-    status: silent
-    source: https://raw.githubusercontent.com/AnthonyDavidAdams/end-school-corporal-punishment/main/data/policies/inbound/OK/4025230-email-632082b4.txt
+    status: unknown
+    source: null
     quote: null
-    policy_code: null
+    policy_code: FOB
     crdc_students_latest: null
-    last_verified: 2026-10-12
+    last_verified: 2026-12-10
     method: records_request
     parent_control: unknown
     documents:
@@ -8079,17 +8073,15 @@ districts:
         quote: null
         retrieved: 2026-09-26
         by: Mothership (search + read)
-    notes: "No written rule on corporal punishment in the documents read. The superintendent's office wrote by email on Mon, 12 Oct 2026: \"The board voted to delete the corporal punishment policy on 8/14/23.\" That is the district's word, not a board policy; the email is kept at data/policies/inbound/OK/4025230-email-632082b4.txt. Identity is name and state matched against the federal LEA directory."
+    notes: "HIGH-VALUE LEAD, but status cannot be set from what exists. The district sent us the minutes/agenda PDF of the Board of Education Regular Meeting of Monday, August 14, 2023 6:00 PM (https://raw.githubusercontent.com/AnthonyDavidAdams/end-school-corporal-punishment/main/data/policies/inbound/OK/4025230-Purcell_Public_Schools_-_Board_of_Education_Regular_Meeting_Agenda__33_.Pdf, 70,796 bytes, PDF). Item 10 reads verbatim: 'Consideration and possible board action to delete policy FOB-Corporal Punishment.' and 'Motion to approve deleting of policy FOB-Corporal Punishment. This motion, made by Holly Baker and seconded by Kevin Andrews, passed.' Votes: Andrews Yea, Baker Yea, Folsom Yea, Carr and Webb absent (3-0). So the board repealed its corporal punishment policy (code FOB) on 2023-08-14, before the 2023-24 school year in which the district nonetheless reported striking students to the federal collection. Deleting the policy removes the written authorization but is not an affirmative prohibition, so I did not file 'bans' or 'allows'. Searched the district site purcellps.org (Apptegy; thrillshare documents sections 26880/26891/26901) for a current policy manual or handbook: found only the 2021-22 Purcell Jr High handbook (68 pages, no corporal/paddl/spank hit) and a Drive file with no hit. Next contributor: ask Purcell for its current board policy manual and student handbooks (elementary, junior high, high school 2023-24 and 2026-27) and whether any rule or regulation replaced FOB; and ask whether the district still administers corporal punishment. students_2023_24 input was 0."
     county_source: nces_edge_geocode_2023_24
     district_says: The board voted to delete the corporal punishment policy on 8/14/23.
     district_says_on: Mon, 12 Oct 2026
     district_says_source: https://raw.githubusercontent.com/AnthonyDavidAdams/end-school-corporal-punishment/main/data/policies/inbound/OK/4025230-email-632082b4.txt
     contact:
-      phone: (405)442-0099
-      mailing_address: 919 1/2 North Ninth Avenue, Purcell, OK 73080
-      website: http://www.purcellps.org
-      as_of: 2023-24
-      source: https://nces.ed.gov/ccd/Data/zip/ccd_lea_029_2324_w_1a_073124.zip
+      phone: (405) 442-0099
+      mailing_address: 919 1/2 N. 9th Street, Purcell, OK 73080
+      contact_page: https://www.purcellps.org/o/purcell/page/contact-us
   - name: Putnam City
     county: Oklahoma
     nces_id: "4025290"
@@ -10343,6 +10335,12 @@ districts:
       - Washington Public Schools strictly prohibits the use of corporal punishment as a disciplinary measure in all school settings and activities.
       - Corporal punishment may not be administered by any school employee, contractor, or volunteer under any circumstances.
       - Students, parents, or staff who believe that corporal punishment has been used may report the incident to the building principal or the Superintendent’s Office.
+    contact:
+      phone: "(405)288-6190"
+      mailing_address: "Post Office Box 98, Washington, OK 73093"
+      website: "http://www.wps-isd.com"
+      as_of: 2023-24
+      source: https://nces.ed.gov/ccd/Data/zip/ccd_lea_029_2324_w_1a_073124.zip
   - name: Watonga
     county: Blaine
     nces_id: "4031770"
@@ -10929,12 +10927,12 @@ districts:
   - name: Woodward
     county: Woodward
     nces_id: "4033180"
-    status: silent
-    source: http://s3.amazonaws.com/scschoolfiles/860/18_wms_handbook_17-18.pdf
+    status: unknown
+    source: null
     quote: null
     policy_code: null
-    crdc_students_latest: null
-    last_verified: 2026-09-26
+    crdc_students_latest: 0
+    last_verified: 2026-12-10
     method: searched_document
     parent_control: unknown
     documents:
@@ -10944,7 +10942,7 @@ districts:
         quote: null
         retrieved: 2026-09-26
         by: Mothership (search + read)
-    notes: 1 document found by searching for the district's handbook, code of conduct and board policy and read in full on 2026-09-26; none mentions corporal punishment. State law permits the practice where a district has not prohibited it, so with no written rule it runs on custom; the board policy manual was not located by search or vendor lookup. Identity is name and state matched against the federal LEA directory.
+    notes: "Could not find a corporal punishment rule. Searched: (1) the three 2026-27 handbooks the district emailed (High School, WMS, Elementary), pdftotext-extracted 126,709 / 122,776 / 72,750 chars. No hit for corporal, paddl or spank in any. The Elementary handbook (p. 8, 'POLICY ON DISCIPLINE AND CONTROL') says only that 'The teacher or administrator shall have the same right as a parent or guardian to control and discipline a child while the child is in attendance in school' and names no method, so it is not evidence of allows or bans. (2) Saved HTML captures: five 'recheck' files and link-33b0c6 are 3,038-byte Client Challenge stubs; link-44849f (941,995 bytes) is a Google Drive folder 'SECTION F STUDENTS' (https://drive.google.com/drive/folders/1mtYZK8ZK2jqMwzfcxVyiGZzDd9PBsK9p), which looks like the board policy manual. Its static HTML lists only about 49 files, lazy-loaded. I fetched four of them through fetch_document with uc?export=download: FE (1xuI-ye9hgdRIHhSLkdrl91ZJvMFSJ-Ws, 101,637 bytes, 4 pp), FEF (1Q483w92vq-PGWKJcMJ8N2Qr0MGtKTpyO), FEG (1x534QoPelNbB-3bSwRLp3CRXTF12Fg8p) and FEH (1fHJXIOiJC2DbMZpwhKZ3pV0zBUa5LWJC). None mentions corporal punishment, paddling, physical punishment or force. (3) resolve_handbook on https://www.woodwardps.org returned nothing. Next contributor: open the Section F Drive folder in a browser, scroll to load the full list, and find the student discipline or corporal punishment policy. In the OSSBA code scheme this is probably an F-series code such as FG or FGA, or a suspension/discipline policy that was not in the static listing. Fetch it by https://drive.google.com/uc?export=download&id=<id>. Also check the 2026-27 handbooks' discipline sections for a separate parent-notice. District contact not captured because the district site was not readable."
     county_source: nces_edge_geocode_2023_24
     contact:
       phone: (580)256-6063

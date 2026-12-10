@@ -1,4 +1,4 @@
-# Experiment report, 2026-11-29
+# Experiment report, 2026-12-06
 
 ### ask_policy
 
@@ -16,8 +16,8 @@ Does a shorter invitation with the model sentence inline and a link, no attachme
 | variant | name | approved | sent | first | last | reply at 7d | win at 14d | win at 30d |
 |---|---|---|---:|---|---|---:|---:|---:|
 | ? | ? |  | 12 | 2026-10-28 | 2026-10-28 | 0% (0/12) | 0% (0/12) | 0% (0/12) |
-| A | full invitation, brief attached | yes | 325 | 2026-10-12 | 2026-11-27 | 0% (0/170) | 0% (0/49) | 0% (0/38) |
-| B | short, sentence inline, link | no | 267 | 2026-10-28 | 2026-11-28 | 0% (0/126) | 0% (0/7) | 0% (0/2) |
+| A | full invitation, brief attached | yes | 429 | 2026-10-12 | 2026-12-04 | 0% (0/325) | 0% (0/170) | 0% (0/38) |
+| B | short, sentence inline, link | no | 370 | 2026-10-28 | 2026-12-03 | 0% (0/267) | 0% (0/126) | 0% (0/2) |
 
 ### ask_research
 
